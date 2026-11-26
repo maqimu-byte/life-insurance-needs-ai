@@ -1,0 +1,39 @@
+{
+  "insured": {
+    "name": "Robert",
+    "age": 58,
+    "annual_after_tax_income": 95000
+  },
+  "spouse": {
+    "name": "Linda",
+    "age": 56,
+    "annual_after_tax_income": 40000
+  },
+  "children": [],
+  "mortgage_balance": 90000,
+  "other_debts": [],
+  "assets": {
+    "cash_and_savings": 40000,
+    "non_registered_investments": 150000,
+    "tfsa": 95000,
+    "rrsp_rrif": 420000
+  },
+  "existing_coverage": {
+    "individual_life": 300000,
+    "group_life": 50000
+  },
+  "goals": {
+    "income_replacement_ratio": 0.6,
+    "income_years": 7,
+    "pay_off_mortgage": true,
+    "pay_off_other_debts": true,
+    "final_expenses": 25000,
+    "emergency_fund_months": 3,
+    "education_per_child": 0
+  },
+  "government": {
+    "cpp_death_benefit": 2500,
+    "cpp_children_benefit_monthly": 307.81,
+    "cpp_survivor_pension_monthly": 700
+  }
+}

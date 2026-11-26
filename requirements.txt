@@ -1,2 +1,5 @@
-pydantic
+pydantic>=2
 pytest
+pandas
+matplotlib
+jupyter
