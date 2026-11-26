@@ -93,5 +93,6 @@ class Assumptions(BaseModel):
     education_inflation: float = Field(0.03, ge=0, le=0.10)
     education_start_age: int = Field(18, ge=14, le=25)
     count_registered_assets: bool = Field(
-        False, description="Count RRSP/RRIF toward the need? Off by default: usually kept for retirement")
+        False, description="Count RRSP/RRIF toward the need? Off by default: best practice on death is a "
+                            "tax-deferred rollover to the spouse, not a withdrawal")
     rounding: int = Field(25_000, ge=1, description="Round the final need up to a multiple of this")

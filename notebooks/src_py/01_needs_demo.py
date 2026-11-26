@@ -177,8 +177,8 @@ else:
 # %% [markdown]
 # ## Limitations
 # * **Simplified tax treatment.** Income is after tax and insurance proceeds are tax-free, but investment income on the proceeds is only reflected through an after-tax return, and CPP benefits (which are taxable) are subtracted at their gross amount.
-# * **The survivor's own income is not used as an offset.** The target replaces part of the insured's income; a fuller model would look at total household cash flow.
+# * **The surviving spouse's own income is not used as an offset.** The target replaces part of the insured's income. The engine adds a note asking the advisor to review this when the spouse has a special income level (for example much higher than the insured's, irregular, or about to change).
 # * **CPP survivor pension must come from the client's Service Canada statement.** It depends on the contributor's record, so the engine never estimates it.
-# * **RRSP/RRIF excluded by default.** Counting them (`count_registered_assets=True`) assumes a tax-free rollover to the spouse and that the survivor would spend retirement savings now.
+# * **RRSP/RRIF excluded by default.** On death, best practice is to roll registered savings over to the spouse rather than withdraw them. To keep that tax-deferred status, they are not treated as money available to meet the need. (`count_registered_assets=True` overrides this.)
 # * **Life insurance only.** Disability and critical illness needs are different questions and would each need their own analysis.
 # * **Educational project, not financial advice.** Every output is a draft for a licensed advisor to review.

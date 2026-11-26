@@ -183,7 +183,15 @@ def calculate_needs(ff: FactFind, a: Assumptions | None = None) -> NeedsResult:
             items.append(LineItem("resource", "RRSP/RRIF", ff.assets.rrsp_rrif,
                                   "Registered savings counted at full value (assumes a tax-free rollover to the spouse)."))
         else:
-            notes.append(f"RRSP/RRIF of ${ff.assets.rrsp_rrif:,.0f} not counted: kept for the survivor's retirement.")
+            if ff.spouse:
+                notes.append(
+                    f"RRSP/RRIF of ${ff.assets.rrsp_rrif:,.0f} not counted. On death, best practice is to roll "
+                    f"registered savings over to the spouse rather than withdraw them; to keep that "
+                    f"tax-deferred status, they are not treated as money available to meet the need.")
+            else:
+                notes.append(
+                    f"RRSP/RRIF of ${ff.assets.rrsp_rrif:,.0f} not counted. There is no spouse to roll it "
+                    f"over to, so review the tax on death with the client before counting any of it.")
     if ff.existing_coverage.individual_life:
         items.append(LineItem("resource", "Existing individual life insurance",
                               ff.existing_coverage.individual_life, "Personally owned coverage."))
@@ -193,6 +201,12 @@ def calculate_needs(ff: FactFind, a: Assumptions | None = None) -> NeedsResult:
     if ff.government.cpp_death_benefit:
         items.append(LineItem("resource", "CPP death benefit", ff.government.cpp_death_benefit,
                               "One-time CPP payment to the estate."))
+
+    if ff.spouse and ff.spouse.annual_after_tax_income:
+        notes.append(
+            f"{ff.spouse.name}'s own after-tax income (${ff.spouse.annual_after_tax_income:,.0f} a year) is not "
+            f"counted as an offset. Review this if {ff.spouse.name} has a special income level, for example "
+            f"much higher than {ff.insured.name}'s, irregular, or about to change.")
 
     total_needs = sum(i.amount for i in items if i.category == "need")
     total_resources = sum(i.amount for i in items if i.category == "resource")

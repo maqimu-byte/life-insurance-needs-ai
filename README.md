@@ -40,7 +40,7 @@ Three synthetic households ([notebook](notebooks/01_needs_demo.ipynb)):
 | **Immediate needs** | final expenses, mortgage and other debts paid off, an emergency fund (months of target income) |
 | **Education** | a fund per child in today's dollars, grown at education inflation to age 18 and discounted to today |
 | **Income replacement** | a share of the insured's after-tax income for a set number of years (default: until the youngest child turns 22), rising with inflation, less the CPP survivor pension and CPP children's benefits (until 18), discounted at the after-tax return |
-| **Resources** | cash, non-registered, TFSA, existing individual and group life, CPP death benefit. RRSP/RRIF are excluded by default |
+| **Resources** | cash, non-registered, TFSA, existing individual and group life, CPP death benefit. **RRSP/RRIF are excluded by default:** on death, best practice is to roll registered savings over to the spouse rather than withdraw them, so to keep that tax-deferred status they aren't treated as available money |
 | **Net need** | needs − resources, rounded up to the nearest $25,000; also shown without group coverage, which ends with the job |
 
 CPP figures are the 2026 amounts from Canada.ca (death benefit $2,500 basic; children's benefit $307.81/month). The survivor pension depends on the contributor's record, so it is taken from the client's Service Canada statement, never estimated.
@@ -67,7 +67,7 @@ src/
   cli.py        command-line runner
 examples/households/   3 synthetic clients: structured JSON + free-text meeting notes
 notebooks/             01_needs_demo (src_py/ holds the same notebook as a plain .py script)
-tests/                 19 unit tests
+tests/                 20 unit tests
 ```
 
 ## How to run
@@ -86,7 +86,7 @@ To try the LLM steps, set `ANTHROPIC_API_KEY` and run the last section of the no
 
 ## Limitations
 
-Simplified taxes (after-tax income and return; CPP benefits subtracted gross), the survivor's own income isn't used as an offset, life insurance only (disability and critical illness are separate analyses), and synthetic clients only. Details in the notebook.
+Simplified taxes (after-tax income and return; CPP benefits subtracted gross), the surviving spouse's own income isn't used as an offset (the engine adds a note to review this when the spouse has a special income level), life insurance only (disability and critical illness are separate analyses), and synthetic clients only. Details in the notebook.
 
 ## Tech
 

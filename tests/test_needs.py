@@ -86,3 +86,12 @@ def test_validation_rejects_bad_input():
         minimal(insured={"name": "A", "age": 40, "annual_after_tax_income": -5})
     with pytest.raises(ValidationError):   # survivor pension without a spouse
         minimal(government={"cpp_survivor_pension_monthly": 500})
+
+
+def test_notes_explain_rrsp_and_spouse_income():
+    notes = " ".join(calculate_needs(load("young_family")).notes)
+    assert "roll" in notes and "tax-deferred" in notes
+    assert "Mei's own after-tax income ($52,000 a year) is not counted" in notes
+    assert "special income level" in notes
+    single = " ".join(calculate_needs(load("single_parent")).notes)
+    assert "no spouse to roll it" in single and "special income level" not in single
