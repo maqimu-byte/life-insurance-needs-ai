@@ -160,7 +160,7 @@ def summarise(results: dict) -> dict:
 def write_summary(summaries: dict, all_results: dict, path: Path) -> None:
     models = list(summaries)
     lines = ["# LLM evaluation results", "",
-             f"Run on {time.strftime('%Y-%m-%d')}. Synthetic clients only. Temperature 0, one retry allowed.", "",
+             f"Run on {time.strftime('%Y-%m-%d')}. Synthetic clients only. Default sampling (these models no longer accept a temperature setting), one retry allowed.", "",
              "| Measure | " + " | ".join(models) + " |", "|---|" + "---|" * len(models)]
     for key in summaries[models[0]]:
         vals = []

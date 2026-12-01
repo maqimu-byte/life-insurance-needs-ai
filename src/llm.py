@@ -52,7 +52,7 @@ class AnthropicClient:
         self.max_tokens, self.timeout = max_tokens, timeout
 
     def complete(self, system: str, prompt: str) -> str:
-        body = {"model": self.model, "max_tokens": self.max_tokens, "temperature": 0,
+        body = {"model": self.model, "max_tokens": self.max_tokens,
                 "system": system, "messages": [{"role": "user", "content": prompt}]}
         req = urllib.request.Request(self.URL, data=json.dumps(body).encode(), headers={
             "x-api-key": self.api_key, "anthropic-version": "2023-06-01",
