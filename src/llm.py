@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -56,8 +57,13 @@ class AnthropicClient:
         req = urllib.request.Request(self.URL, data=json.dumps(body).encode(), headers={
             "x-api-key": self.api_key, "anthropic-version": "2023-06-01",
             "content-type": "application/json"})
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-            data = json.load(resp)
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                data = json.load(resp)
+        except urllib.error.HTTPError as err:
+            # The API explains what went wrong in the response body; show it.
+            detail = err.read().decode(errors="replace")
+            raise RuntimeError(f"Anthropic API error {err.code} for model {self.model!r}: {detail}") from None
         return "".join(part.get("text", "") for part in data["content"])
 
 
