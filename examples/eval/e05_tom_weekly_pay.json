@@ -1,0 +1,49 @@
+{
+  "insured": {
+    "name": "Tom",
+    "age": 38,
+    "annual_after_tax_income": 65000.0
+  },
+  "spouse": {
+    "name": "Mei-Ling",
+    "age": 36,
+    "annual_after_tax_income": 58000.0
+  },
+  "children": [
+    {
+      "name": "Lily",
+      "age": 7
+    }
+  ],
+  "mortgage_balance": 430000.0,
+  "other_debts": [
+    {
+      "description": "Car loan",
+      "balance": 22000.0
+    }
+  ],
+  "assets": {
+    "cash_and_savings": 6000.0,
+    "non_registered_investments": 0.0,
+    "tfsa": 18000.0,
+    "rrsp_rrif": 27000.0
+  },
+  "existing_coverage": {
+    "individual_life": 0.0,
+    "group_life": 120000.0
+  },
+  "goals": {
+    "income_replacement_ratio": 0.7,
+    "income_years": null,
+    "pay_off_mortgage": true,
+    "pay_off_other_debts": true,
+    "final_expenses": 20000.0,
+    "emergency_fund_months": 4,
+    "education_per_child": 50000.0
+  },
+  "government": {
+    "cpp_death_benefit": 2500.0,
+    "cpp_children_benefit_monthly": 307.81,
+    "cpp_survivor_pension_monthly": 0.0
+  }
+}

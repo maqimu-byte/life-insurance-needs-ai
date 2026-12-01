@@ -1,0 +1,53 @@
+{
+  "insured": {
+    "name": "Helen",
+    "age": 52,
+    "annual_after_tax_income": 110000.0
+  },
+  "spouse": {
+    "name": "Paul",
+    "age": 54,
+    "annual_after_tax_income": 45000.0
+  },
+  "children": [
+    {
+      "name": "Jack",
+      "age": 16
+    },
+    {
+      "name": "Emma",
+      "age": 19
+    }
+  ],
+  "mortgage_balance": 180000.0,
+  "other_debts": [
+    {
+      "description": "HELOC",
+      "balance": 35000.0
+    }
+  ],
+  "assets": {
+    "cash_and_savings": 30000.0,
+    "non_registered_investments": 75000.0,
+    "tfsa": 120000.0,
+    "rrsp_rrif": 310000.0
+  },
+  "existing_coverage": {
+    "individual_life": 500000.0,
+    "group_life": 150000.0
+  },
+  "goals": {
+    "income_replacement_ratio": 0.6,
+    "income_years": 8,
+    "pay_off_mortgage": true,
+    "pay_off_other_debts": true,
+    "final_expenses": 30000.0,
+    "emergency_fund_months": 3,
+    "education_per_child": 30000.0
+  },
+  "government": {
+    "cpp_death_benefit": 2500.0,
+    "cpp_children_benefit_monthly": 307.81,
+    "cpp_survivor_pension_monthly": 520.0
+  }
+}

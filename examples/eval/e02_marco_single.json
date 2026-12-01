@@ -1,0 +1,40 @@
+{
+  "insured": {
+    "name": "Marco",
+    "age": 45,
+    "annual_after_tax_income": 87600.0
+  },
+  "spouse": null,
+  "children": [],
+  "mortgage_balance": 305000.0,
+  "other_debts": [
+    {
+      "description": "Car loan",
+      "balance": 14500.0
+    }
+  ],
+  "assets": {
+    "cash_and_savings": 25000.0,
+    "non_registered_investments": 60000.0,
+    "tfsa": 88000.0,
+    "rrsp_rrif": 140000.0
+  },
+  "existing_coverage": {
+    "individual_life": 100000.0,
+    "group_life": 0.0
+  },
+  "goals": {
+    "income_replacement_ratio": 0.4,
+    "income_years": 10,
+    "pay_off_mortgage": true,
+    "pay_off_other_debts": true,
+    "final_expenses": 25000.0,
+    "emergency_fund_months": 0,
+    "education_per_child": 0.0
+  },
+  "government": {
+    "cpp_death_benefit": 2500.0,
+    "cpp_children_benefit_monthly": 307.81,
+    "cpp_survivor_pension_monthly": 0.0
+  }
+}

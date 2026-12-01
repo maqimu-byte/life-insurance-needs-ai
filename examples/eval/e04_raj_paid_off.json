@@ -1,0 +1,39 @@
+{
+  "insured": {
+    "name": "Raj",
+    "age": 61,
+    "annual_after_tax_income": 68000.0
+  },
+  "spouse": {
+    "name": "Sunita",
+    "age": 60,
+    "annual_after_tax_income": 0.0
+  },
+  "children": [],
+  "mortgage_balance": 0.0,
+  "other_debts": [],
+  "assets": {
+    "cash_and_savings": 55000.0,
+    "non_registered_investments": 210000.0,
+    "tfsa": 150000.0,
+    "rrsp_rrif": 380000.0
+  },
+  "existing_coverage": {
+    "individual_life": 250000.0,
+    "group_life": 0.0
+  },
+  "goals": {
+    "income_replacement_ratio": 0.7,
+    "income_years": 4,
+    "pay_off_mortgage": true,
+    "pay_off_other_debts": true,
+    "final_expenses": 15000.0,
+    "emergency_fund_months": 0,
+    "education_per_child": 0.0
+  },
+  "government": {
+    "cpp_death_benefit": 2500.0,
+    "cpp_children_benefit_monthly": 307.81,
+    "cpp_survivor_pension_monthly": 0.0
+  }
+}

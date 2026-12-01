@@ -1,0 +1,49 @@
+{
+  "insured": {
+    "name": "Alex",
+    "age": 27,
+    "annual_after_tax_income": 49000.0
+  },
+  "spouse": null,
+  "children": [
+    {
+      "name": "Mateo",
+      "age": 5
+    }
+  ],
+  "mortgage_balance": 0.0,
+  "other_debts": [
+    {
+      "description": "Student loan",
+      "balance": 21000.0
+    },
+    {
+      "description": "Credit card",
+      "balance": 3400.0
+    }
+  ],
+  "assets": {
+    "cash_and_savings": 2500.0,
+    "non_registered_investments": 0.0,
+    "tfsa": 4000.0,
+    "rrsp_rrif": 0.0
+  },
+  "existing_coverage": {
+    "individual_life": 0.0,
+    "group_life": 49000.0
+  },
+  "goals": {
+    "income_replacement_ratio": 0.8,
+    "income_years": null,
+    "pay_off_mortgage": true,
+    "pay_off_other_debts": true,
+    "final_expenses": 15000.0,
+    "emergency_fund_months": 6,
+    "education_per_child": 0.0
+  },
+  "government": {
+    "cpp_death_benefit": 2500.0,
+    "cpp_children_benefit_monthly": 307.81,
+    "cpp_survivor_pension_monthly": 0.0
+  }
+}

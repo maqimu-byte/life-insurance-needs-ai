@@ -1,0 +1,57 @@
+{
+  "insured": {
+    "name": "Kevin",
+    "age": 33,
+    "annual_after_tax_income": 81000.0
+  },
+  "spouse": {
+    "name": "Grace",
+    "age": 31,
+    "annual_after_tax_income": 54000.0
+  },
+  "children": [
+    {
+      "name": "Chloe",
+      "age": 0
+    },
+    {
+      "name": "Ethan",
+      "age": 2
+    }
+  ],
+  "mortgage_balance": 455000.0,
+  "other_debts": [
+    {
+      "description": "Line of credit",
+      "balance": 7500.0
+    },
+    {
+      "description": "Car loan",
+      "balance": 19000.0
+    }
+  ],
+  "assets": {
+    "cash_and_savings": 11000.0,
+    "non_registered_investments": 0.0,
+    "tfsa": 6000.0,
+    "rrsp_rrif": 32000.0
+  },
+  "existing_coverage": {
+    "individual_life": 0.0,
+    "group_life": 230000.0
+  },
+  "goals": {
+    "income_replacement_ratio": 0.7,
+    "income_years": null,
+    "pay_off_mortgage": true,
+    "pay_off_other_debts": true,
+    "final_expenses": 20000.0,
+    "emergency_fund_months": 6,
+    "education_per_child": 40000.0
+  },
+  "government": {
+    "cpp_death_benefit": 2500.0,
+    "cpp_children_benefit_monthly": 307.81,
+    "cpp_survivor_pension_monthly": 560.0
+  }
+}

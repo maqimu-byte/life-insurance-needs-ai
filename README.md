@@ -1,6 +1,6 @@
 # Life Insurance Needs Analysis + AI Explanations
 
-> 🚧 **In progress.** The calculation engine, number checker and LLM layer (tested with a scripted model) are built. Next: evaluating a real LLM on extraction and explanations, then a small web UI. See the [plan](#plan).
+> 🚧 **Nearly done.** The calculation engine, number checker, LLM layer, a 14-client evaluation set and a Streamlit web app are built. Last step: running the evaluation on real LLMs and writing up the results. See the [plan](#plan).
 
 ## The problem
 
@@ -52,8 +52,11 @@ CPP figures are the 2026 amounts from Canada.ca (death benefit $2,500 basic; chi
 - [x] Notebook demo on 3 synthetic households, including assumption sensitivity
 - [x] Number checker: every figure in a draft must match the engine
 - [x] LLM extraction (notes → validated JSON, one self-correction retry) and explanation (with number check and retry); field-level accuracy evaluation. *Tested with a scripted fake model*
-- [ ] Run and report the evaluation with a real LLM (extraction accuracy, how often drafts pass the number check)
-- [ ] Small Streamlit UI
+- [x] Evaluation set: 11 harder synthetic clients, each with a deliberate trap (weekly pay, a spouse's own policy, a corrected figure, advisor shorthand), plus the 3 demo households
+- [x] Evaluation harness: stated-fact accuracy, invented values, whether the extracted fact-find gives the same coverage amount, and how often drafts pass the number check
+- [ ] Run and report the evaluation with real LLMs
+- [x] Streamlit web app: edit any client, change assumptions, see the result, sensitivity table and summary
+- [ ] Deploy the app online
 - [ ] Write-up: accuracy, failure cases, the limits of automating advice
 
 ## Project structure
@@ -64,10 +67,14 @@ src/
   needs.py      capital needs engine
   explain.py    template summary + number checker
   llm.py        LLM extraction, explanation, evaluation (any model with complete(system, prompt))
+  eval_llm.py   evaluation harness for real models; writes reports/llm_eval/
+  app_helpers.py  helpers for the web app
   cli.py        command-line runner
-examples/households/   3 synthetic clients: structured JSON + free-text meeting notes
+app.py                 Streamlit web app
+examples/households/   3 synthetic demo clients: structured JSON + free-text meeting notes
+examples/eval/         11 harder synthetic clients for the LLM evaluation (see its README)
 notebooks/             01_needs_demo (src_py/ holds the same notebook as a plain .py script)
-tests/                 20 unit tests
+tests/                 28 unit tests
 ```
 
 ## How to run
@@ -82,7 +89,18 @@ python -m src.cli examples/households/young_family.json
 python -m src.cli examples/households/young_family.json --return 0.05   # try another assumption
 ```
 
-To try the LLM steps, set `ANTHROPIC_API_KEY` and run the last section of the notebook.
+Web app:
+
+```bash
+streamlit run app.py
+```
+
+LLM evaluation (needs an Anthropic API key; should cost about a dollar or less per model):
+
+```bash
+export ANTHROPIC_API_KEY=...        # keep this out of git
+python -m src.eval_llm --models claude-haiku-5-5 claude-sonnet-5-5
+```
 
 ## Limitations
 
@@ -90,7 +108,7 @@ Simplified taxes (after-tax income and return; CPP benefits subtracted gross), t
 
 ## Tech
 
-Python · pydantic · pytest · pandas · matplotlib · Anthropic Messages API
+Python · pydantic · pytest · pandas · matplotlib · Streamlit · Anthropic Messages API
 
 ---
 *Qianmeng (Laura) Ma, Master of AI student (Seneca Polytechnic), CLU®. Educational project, not financial advice.*

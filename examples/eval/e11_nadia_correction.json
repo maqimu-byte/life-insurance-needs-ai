@@ -1,0 +1,44 @@
+{
+  "insured": {
+    "name": "Nadia",
+    "age": 50,
+    "annual_after_tax_income": 76000.0
+  },
+  "spouse": {
+    "name": "Sam",
+    "age": 53,
+    "annual_after_tax_income": 70000.0
+  },
+  "children": [
+    {
+      "name": "Leo",
+      "age": 20
+    }
+  ],
+  "mortgage_balance": 215000.0,
+  "other_debts": [],
+  "assets": {
+    "cash_and_savings": 35000.0,
+    "non_registered_investments": 0.0,
+    "tfsa": 60000.0,
+    "rrsp_rrif": 220000.0
+  },
+  "existing_coverage": {
+    "individual_life": 150000.0,
+    "group_life": 76000.0
+  },
+  "goals": {
+    "income_replacement_ratio": 0.5,
+    "income_years": 5,
+    "pay_off_mortgage": true,
+    "pay_off_other_debts": true,
+    "final_expenses": 20000.0,
+    "emergency_fund_months": 3,
+    "education_per_child": 0.0
+  },
+  "government": {
+    "cpp_death_benefit": 2500.0,
+    "cpp_children_benefit_monthly": 307.81,
+    "cpp_survivor_pension_monthly": 0.0
+  }
+}
