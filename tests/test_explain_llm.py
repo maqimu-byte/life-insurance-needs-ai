@@ -97,3 +97,21 @@ def test_anthropic_client_request_format(monkeypatch):
     assert out == "hello"
     assert seen["body"]["system"] == "sys" and seen["body"]["messages"][0]["content"] == "hi"
     assert seen["headers"]["x-api-key"] == "test-key"
+
+
+def test_checker_accepts_roundings_written_with_zeros_but_not_big_errors():
+    # Seen in the real-LLM evaluation: correct roundings that the first checker rejected
+    ff, r = case("single_parent")      # total needs $815,066, income replacement $434,082, net $444,566
+    ok = "Needs are about $815,000, mostly $434,000 of income replacement; the gap is about $445,000."
+    assert check_numbers(ok, r, ff).ok
+    bad = "Needs are about $820,000 and the gap is $1,000,000."
+    assert {m.text for m in check_numbers(bad, r, ff).unmatched} == {"$820,000", "$1,000,000"}
+
+
+def test_engine_states_income_and_target_separately():
+    ff, r = case()
+    how = r.item("Income replacement").how
+    assert "Daniel's after-tax income of $78,000" in how and "target of $54,600 a year" in how
+    d = r.as_dict()
+    assert d["insured_after_tax_income"] == 78000 and d["annual_target_income"] == 54600
+    assert d["rounded_up_to_nearest"] == 25000

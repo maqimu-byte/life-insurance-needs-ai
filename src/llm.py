@@ -113,7 +113,9 @@ EXPLAIN_SYSTEM = (
     "the data; never calculate, re-add or estimate a new number; (2) you may round, e.g. "
     "$1,147,207 -> about $1.15 million; (3) explain what each need is for in everyday words; "
     "(4) mention that group coverage ends if the client changes jobs when it applies; (5) do not "
-    "recommend a specific product or insurer; (6) about 200 words, no headings.")
+    "recommend a specific product or insurer; (6) keep the insured's income and the income target "
+    "apart: e.g. '70% of Daniel's $78,000 after-tax income, a target of $54,600 a year'; (7) about 200 "
+    "words, no headings.")
 
 
 @dataclass

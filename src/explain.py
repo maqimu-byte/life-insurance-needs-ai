@@ -92,7 +92,12 @@ def find_numbers(text: str) -> list[Mention]:
         num, unit = m.group(1).rstrip(",."), (m.group(2) or "").lower()
         scale = _SCALE.get(unit, 1)
         d = _decimals(num)
-        tol = 0.5 * 10 ** -d * scale if scale > 1 else 1.0
+        if scale > 1:                      # "$1.15 million": rounded to the digits shown
+            tol = 0.5 * 10 ** -d * scale
+        else:                              # "$427,000" may be a rounding of $427,331
+            digits = num.replace(",", "").split(".")[0]
+            zeros = len(digits) - len(digits.rstrip("0")) if d == 0 else 0
+            tol = max(1.0, min(0.5 * 10 ** zeros, 0.005 * float(num.replace(",", ""))))
         shown = "$" + num + (" " + m.group(2) if m.group(2) else "")
         found.append(Mention(shown, float(num.replace(",", "")) * scale, "money", tol))
         taken.append(m.span())

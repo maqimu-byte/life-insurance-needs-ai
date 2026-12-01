@@ -24,14 +24,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
 from pydantic import ValidationError
 
+from src.explain import check_numbers
 from src.factfind import FactFind
 from src.llm import AnthropicClient, _flatten, draft_explanation, extract_factfind
-from src.needs import calculate_needs
+from src.needs import calculate_needs, default_income_years
 
 FOLDERS = ("examples/households", "examples/eval")
 
@@ -49,6 +51,8 @@ def _normalise(ff: FactFind) -> dict:
     reaches the calculation.
     """
     d = ff.model_dump()
+    # "until the youngest is 22" may come back blank or as the number of years; both mean the same
+    d["goals"]["income_years"] = ff.goals.income_years or default_income_years(ff)
     d["children"] = sorted(d["children"], key=lambda c: (c["age"], c["name"].lower()))
     d["other_debts"] = sorted(debt["balance"] for debt in d["other_debts"])
     return d
@@ -89,6 +93,24 @@ def score_extraction(pred: FactFind, gold: FactFind) -> dict:
         "wrong": wrong,
         "invented": invented,
     }
+
+
+def income_wording(text: str, result) -> str:
+    """How a draft describes the income target (a heuristic used only for reporting).
+
+    'misstated' : the target is presented as the insured's income
+                  ("60% of Robert's after-tax income of $57,000", when $57,000 is the 60%)
+    'ambiguous' : "70% of after-tax income ($54,600 a year)"
+    'clear'     : income and target kept apart, or the target not mentioned
+    The number checker cannot catch this: $57,000 is a real number from the engine,
+    just attached to the wrong thing.
+    """
+    t = re.escape(f"{result.annual_target_income:,.0f}")
+    if re.search(rf"income of \${t}|(?:'s|\bher|\bhis|\byour) \${t}[^.]{{0,40}}income", text):
+        return "misstated"
+    if re.search(rf"income,? \(\${t}", text):
+        return "ambiguous"
+    return "clear"
 
 
 # ---------------------------------------------------------------------------
@@ -134,6 +156,7 @@ def evaluate_model(client, folders=FOLDERS) -> dict:
         c = CountingClient(client)
         draft = draft_explanation(calculate_needs(gold), gold, c)
         explanation.append({"example": name, "attempts": draft.attempts, "passed": draft.check.ok,
+                            "income_wording": income_wording(draft.text, calculate_needs(gold)),
                             "unmatched": [m.text for m in draft.check.unmatched],
                             "seconds": round(c.seconds, 1), "draft": draft.text, "replies": c.replies})
     return {"extraction": extraction, "explanation": explanation}
@@ -154,6 +177,8 @@ def summarise(results: dict) -> dict:
         "drafts passing number check, 1st try": f"{sum(d['passed'] and d['attempts'] == 1 for d in dr)}/{len(dr)}",
         "drafts passing after retry": f"{sum(d['passed'] and d['attempts'] > 1 for d in dr)}/{len(dr)}",
         "drafts flagged for advisor": f"{sum(not d['passed'] for d in dr)}/{len(dr)}",
+        "income target misstated as income": f"{sum(d.get('income_wording') == 'misstated' for d in dr)}/{len(dr)}",
+        "income target worded ambiguously": f"{sum(d.get('income_wording') == 'ambiguous' for d in dr)}/{len(dr)}",
     }
 
 
@@ -192,13 +217,41 @@ def write_summary(summaries: dict, all_results: dict, path: Path) -> None:
     path.write_text("\n".join(lines) + "\n")
 
 
+def rescore(results: dict, folders=FOLDERS) -> dict:
+    """Re-apply the current scoring and number checker to saved replies (no API calls)."""
+    gold = {name: ff for name, _, ff in labelled_examples(folders)}
+    for r in results["extraction"]:
+        if r.get("valid_json"):
+            pred = FactFind.model_validate(r["extracted"])
+            r.update(score_extraction(pred, gold[r["example"]]))
+    for d in results["explanation"]:
+        ff = gold[d["example"]]
+        res = calculate_needs(ff)
+        first = check_numbers(d["replies"][0], res, ff)
+        final = check_numbers(d["draft"], res, ff)
+        d["passed"] = final.ok
+        d["attempts"] = 1 if first.ok else d["attempts"]
+        d["unmatched"] = [m.text for m in final.unmatched]
+        d["income_wording"] = income_wording(d["draft"], res)
+    return results
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--models", nargs="+", default=["claude-sonnet-5-5"])
     p.add_argument("--out", type=Path, default=Path("reports/llm_eval"))
+    p.add_argument("--rescore", action="store_true",
+                   help="re-score saved results in --out with the current checker, without calling the API")
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     summaries, all_results = {}, {}
+    if args.rescore:
+        for model in args.models:
+            results = rescore(json.loads((args.out / f"{model}.json").read_text()))
+            all_results[model], summaries[model] = results, summarise(results)
+        write_summary(summaries, all_results, args.out / "summary_rescored.md")
+        print(f"Report written to {args.out / 'summary_rescored.md'}")
+        return
     for model in args.models:
         print(f"Evaluating {model} ...", flush=True)
         results = evaluate_model(AnthropicClient(model=model))

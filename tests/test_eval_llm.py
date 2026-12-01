@@ -82,3 +82,13 @@ def test_wrong_stated_fact_is_caught():
     s = score_extraction(FactFind.model_validate(d), g)
     assert s["stated_correct"] == s["stated_fields"] - 1
     assert s["wrong"][0][0] == "insured.annual_after_tax_income"
+
+
+def test_income_term_written_out_counts_as_the_default():
+    g = gold("e01_priya_twins")              # twins aged 0, "until the twins are 22"
+    d = g.model_dump()
+    d["goals"]["income_years"] = 22
+    s = score_extraction(FactFind.model_validate(d), g)
+    assert s["stated_accuracy"] == 1.0 and s["invented_values"] == 0
+    d["goals"]["income_years"] = 20          # a different term is still an error
+    assert score_extraction(FactFind.model_validate(d), g)["stated_accuracy"] < 1.0

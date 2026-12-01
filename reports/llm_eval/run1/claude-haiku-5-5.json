@@ -1,0 +1,1122 @@
+{
+ "extraction": [
+  {
+   "example": "pre_retirement_couple",
+   "valid_json": true,
+   "stated_fields": 18,
+   "stated_correct": 18,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 0.0,
+   "need_extracted": 0.0,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Robert",
+     "age": 58,
+     "annual_after_tax_income": 95000.0
+    },
+    "spouse": {
+     "name": "Linda",
+     "age": 56,
+     "annual_after_tax_income": 40000.0
+    },
+    "children": [],
+    "mortgage_balance": 90000.0,
+    "other_debts": [],
+    "assets": {
+     "cash_and_savings": 40000.0,
+     "non_registered_investments": 150000.0,
+     "tfsa": 95000.0,
+     "rrsp_rrif": 420000.0
+    },
+    "existing_coverage": {
+     "individual_life": 300000.0,
+     "group_life": 50000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.6,
+     "income_years": 7,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 25000.0,
+     "emergency_fund_months": 3,
+     "education_per_child": 0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 700.0
+    }
+   },
+   "calls": 1,
+   "seconds": 3.8,
+   "replies": [
+    "{\n  \"insured\": {\n    \"name\": \"Robert\",\n    \"age\": 58,\n    \"annual_after_tax_income\": 95000\n  },\n  \"spouse\": {\n    \"name\": \"Linda\",\n    \"age\": 56,\n    \"annual_after_tax_income\": 40000\n  },\n  \"mortgage_balance\": 90000,\n  \"assets\": {\n    \"cash_and_savings\": 40000,\n    \"non_registered_investments\": 150000,\n    \"tfsa\": 95000,\n    \"rrsp_rrif\": 420000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 300000,\n    \"group_life\": 50000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.6,\n    \"income_years\": 7,\n    \"pay_off_mortgage\": true,\n    \"final_expenses\": 25000,\n    \"emergency_fund_months\": 3\n  },\n  \"government\": {\n    \"cpp_survivor_pension_monthly\": 700\n  }\n}"
+   ]
+  },
+  {
+   "example": "single_parent",
+   "valid_json": true,
+   "stated_fields": 16,
+   "stated_correct": 16,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 450000,
+   "need_extracted": 450000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Sarah",
+     "age": 41,
+     "annual_after_tax_income": 62000.0
+    },
+    "spouse": null,
+    "children": [
+     {
+      "name": "Noah",
+      "age": 12
+     }
+    ],
+    "mortgage_balance": 280000.0,
+    "other_debts": [
+     {
+      "description": "Line of credit",
+      "balance": 9000.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 8000.0,
+     "non_registered_investments": 20000.0,
+     "tfsa": 30000.0,
+     "rrsp_rrif": 85000.0
+    },
+    "existing_coverage": {
+     "individual_life": 250000.0,
+     "group_life": 60000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.8,
+     "income_years": 10,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 20000.0,
+     "emergency_fund_months": 6,
+     "education_per_child": 50000.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 0
+    }
+   },
+   "calls": 1,
+   "seconds": 3.1,
+   "replies": [
+    "```json\n{\n  \"insured\": {\n    \"name\": \"Sarah\",\n    \"age\": 41,\n    \"annual_after_tax_income\": 62000\n  },\n  \"children\": [\n    {\n      \"name\": \"Noah\",\n      \"age\": 12\n    }\n  ],\n  \"mortgage_balance\": 280000,\n  \"other_debts\": [\n    {\n      \"description\": \"Line of credit\",\n      \"balance\": 9000\n    }\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 8000,\n    \"non_registered_investments\": 20000,\n    \"tfsa\": 30000,\n    \"rrsp_rrif\": 85000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 250000,\n    \"group_life\": 60000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.8,\n    \"income_years\": 10,\n    \"pay_off_mortgage\": true,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 20000,\n    \"emergency_fund_months\": 6,\n    \"education_per_child\": 50000\n  }\n}\n```"
+   ]
+  },
+  {
+   "example": "young_family",
+   "valid_json": true,
+   "stated_fields": 18,
+   "stated_correct": 18,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 1150000,
+   "need_extracted": 1150000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Daniel",
+     "age": 34,
+     "annual_after_tax_income": 78000.0
+    },
+    "spouse": {
+     "name": "Mei",
+     "age": 32,
+     "annual_after_tax_income": 52000.0
+    },
+    "children": [
+     {
+      "name": "Ava",
+      "age": 1
+     },
+     {
+      "name": "Leo",
+      "age": 3
+     }
+    ],
+    "mortgage_balance": 520000.0,
+    "other_debts": [
+     {
+      "description": "Car loan",
+      "balance": 18000.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 15000.0,
+     "non_registered_investments": 0,
+     "tfsa": 22000.0,
+     "rrsp_rrif": 40000.0
+    },
+    "existing_coverage": {
+     "individual_life": 0.0,
+     "group_life": 190000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.7,
+     "income_years": null,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 20000.0,
+     "emergency_fund_months": 6,
+     "education_per_child": 40000.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 600.0
+    }
+   },
+   "calls": 1,
+   "seconds": 4.0,
+   "replies": [
+    "{\n  \"insured\": {\n    \"name\": \"Daniel\",\n    \"age\": 34,\n    \"annual_after_tax_income\": 78000\n  },\n  \"spouse\": {\n    \"name\": \"Mei\",\n    \"age\": 32,\n    \"annual_after_tax_income\": 52000\n  },\n  \"children\": [\n    {\n      \"name\": \"Leo\",\n      \"age\": 3\n    },\n    {\n      \"name\": \"Ava\",\n      \"age\": 1\n    }\n  ],\n  \"mortgage_balance\": 520000,\n  \"other_debts\": [\n    {\n      \"description\": \"Car loan\",\n      \"balance\": 18000\n    }\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 15000,\n    \"tfsa\": 22000,\n    \"rrsp_rrif\": 40000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 0,\n    \"group_life\": 190000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.7,\n    \"pay_off_mortgage\": true,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 20000,\n    \"emergency_fund_months\": 6,\n    \"education_per_child\": 40000\n  },\n  \"government\": {\n    \"cpp_survivor_pension_monthly\": 600\n  }\n}"
+   ]
+  },
+  {
+   "example": "e01_priya_twins",
+   "valid_json": true,
+   "stated_fields": 17,
+   "stated_correct": 17,
+   "stated_accuracy": 1.0,
+   "invented_values": 1,
+   "need_gold": 1300000,
+   "need_extracted": 1300000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [
+    [
+     "goals.income_years",
+     null,
+     22
+    ]
+   ],
+   "extracted": {
+    "insured": {
+     "name": "Priya",
+     "age": 29,
+     "annual_after_tax_income": 64000.0
+    },
+    "spouse": {
+     "name": "Arjun",
+     "age": 31,
+     "annual_after_tax_income": 71000.0
+    },
+    "children": [
+     {
+      "name": "Anika",
+      "age": 0
+     },
+     {
+      "name": "Rohan",
+      "age": 0
+     }
+    ],
+    "mortgage_balance": 610000.0,
+    "other_debts": [
+     {
+      "description": "Line of credit",
+      "balance": 12000.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 9000.0,
+     "non_registered_investments": 0,
+     "tfsa": 15000.0,
+     "rrsp_rrif": 0.0
+    },
+    "existing_coverage": {
+     "individual_life": 0,
+     "group_life": 170000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.75,
+     "income_years": 22,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 20000.0,
+     "emergency_fund_months": 6,
+     "education_per_child": 35000.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 0
+    }
+   },
+   "calls": 1,
+   "seconds": 3.7,
+   "replies": [
+    "{\n  \"insured\": {\n    \"name\": \"Priya\",\n    \"age\": 29,\n    \"annual_after_tax_income\": 64000\n  },\n  \"spouse\": {\n    \"name\": \"Arjun\",\n    \"age\": 31,\n    \"annual_after_tax_income\": 71000\n  },\n  \"children\": [\n    {\"name\": \"Anika\", \"age\": 0},\n    {\"name\": \"Rohan\", \"age\": 0}\n  ],\n  \"mortgage_balance\": 610000,\n  \"other_debts\": [\n    {\"description\": \"Line of credit\", \"balance\": 12000}\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 9000,\n    \"tfsa\": 15000,\n    \"rrsp_rrif\": 0\n  },\n  \"existing_coverage\": {\n    \"group_life\": 170000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.75,\n    \"income_years\": 22,\n    \"pay_off_mortgage\": true,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 20000,\n    \"emergency_fund_months\": 6,\n    \"education_per_child\": 35000\n  }\n}"
+   ]
+  },
+  {
+   "example": "e02_marco_single",
+   "valid_json": true,
+   "stated_fields": 14,
+   "stated_correct": 14,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 400000,
+   "need_extracted": 400000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Marco",
+     "age": 45,
+     "annual_after_tax_income": 87600.0
+    },
+    "spouse": null,
+    "children": [],
+    "mortgage_balance": 305000.0,
+    "other_debts": [
+     {
+      "description": "Car loan",
+      "balance": 14500.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 25000.0,
+     "non_registered_investments": 60000.0,
+     "tfsa": 88000.0,
+     "rrsp_rrif": 140000.0
+    },
+    "existing_coverage": {
+     "individual_life": 100000.0,
+     "group_life": 0.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.4,
+     "income_years": 10,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 25000.0,
+     "emergency_fund_months": 0,
+     "education_per_child": 0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 0
+    }
+   },
+   "calls": 1,
+   "seconds": 3.7,
+   "replies": [
+    "{\n  \"insured\": {\n    \"name\": \"Marco\",\n    \"age\": 45,\n    \"annual_after_tax_income\": 87600\n  },\n  \"mortgage_balance\": 305000,\n  \"other_debts\": [\n    {\n      \"description\": \"Car loan\",\n      \"balance\": 14500\n    }\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 25000,\n    \"non_registered_investments\": 60000,\n    \"tfsa\": 88000,\n    \"rrsp_rrif\": 140000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 100000,\n    \"group_life\": 0\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.4,\n    \"income_years\": 10,\n    \"pay_off_mortgage\": true,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 25000,\n    \"emergency_fund_months\": 0\n  }\n}"
+   ]
+  },
+  {
+   "example": "e03_helen_older_kids",
+   "valid_json": true,
+   "stated_fields": 24,
+   "stated_correct": 24,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 0.0,
+   "need_extracted": 0.0,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Helen",
+     "age": 52,
+     "annual_after_tax_income": 110000.0
+    },
+    "spouse": {
+     "name": "Paul",
+     "age": 54,
+     "annual_after_tax_income": 45000.0
+    },
+    "children": [
+     {
+      "name": "Jack",
+      "age": 16
+     },
+     {
+      "name": "Emma",
+      "age": 19
+     }
+    ],
+    "mortgage_balance": 180000.0,
+    "other_debts": [
+     {
+      "description": "HELOC",
+      "balance": 35000.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 30000.0,
+     "non_registered_investments": 75000.0,
+     "tfsa": 120000.0,
+     "rrsp_rrif": 310000.0
+    },
+    "existing_coverage": {
+     "individual_life": 500000.0,
+     "group_life": 150000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.6,
+     "income_years": 8,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 30000.0,
+     "emergency_fund_months": 3,
+     "education_per_child": 30000.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 520.0
+    }
+   },
+   "calls": 1,
+   "seconds": 4.3,
+   "replies": [
+    "```json\n{\n  \"insured\": {\n    \"name\": \"Helen\",\n    \"age\": 52,\n    \"annual_after_tax_income\": 110000\n  },\n  \"spouse\": {\n    \"name\": \"Paul\",\n    \"age\": 54,\n    \"annual_after_tax_income\": 45000\n  },\n  \"children\": [\n    {\n      \"name\": \"Emma\",\n      \"age\": 19\n    },\n    {\n      \"name\": \"Jack\",\n      \"age\": 16\n    }\n  ],\n  \"mortgage_balance\": 180000,\n  \"other_debts\": [\n    {\n      \"description\": \"HELOC\",\n      \"balance\": 35000\n    }\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 30000,\n    \"non_registered_investments\": 75000,\n    \"tfsa\": 120000,\n    \"rrsp_rrif\": 310000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 500000,\n    \"group_life\": 150000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.6,\n    \"income_years\": 8,\n    \"pay_off_mortgage\": true,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 30000,\n    \"emergency_fund_months\": 3,\n    \"education_per_child\": 30000\n  },\n  \"government\": {\n    \"cpp_survivor_pension_monthly\": 520\n  }\n}\n```"
+   ]
+  },
+  {
+   "example": "e04_raj_paid_off",
+   "valid_json": true,
+   "stated_fields": 14,
+   "stated_correct": 14,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 0.0,
+   "need_extracted": 0.0,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Raj",
+     "age": 61,
+     "annual_after_tax_income": 68000.0
+    },
+    "spouse": {
+     "name": "Sunita",
+     "age": 60,
+     "annual_after_tax_income": 0.0
+    },
+    "children": [],
+    "mortgage_balance": 0,
+    "other_debts": [],
+    "assets": {
+     "cash_and_savings": 55000.0,
+     "non_registered_investments": 210000.0,
+     "tfsa": 150000.0,
+     "rrsp_rrif": 380000.0
+    },
+    "existing_coverage": {
+     "individual_life": 250000.0,
+     "group_life": 0.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.7,
+     "income_years": 4,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 15000.0,
+     "emergency_fund_months": 0,
+     "education_per_child": 0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 0
+    }
+   },
+   "calls": 1,
+   "seconds": 3.4,
+   "replies": [
+    "```json\n{\n  \"insured\": {\n    \"name\": \"Raj\",\n    \"age\": 61,\n    \"annual_after_tax_income\": 68000\n  },\n  \"spouse\": {\n    \"name\": \"Sunita\",\n    \"age\": 60,\n    \"annual_after_tax_income\": 0\n  },\n  \"assets\": {\n    \"cash_and_savings\": 55000,\n    \"non_registered_investments\": 210000,\n    \"tfsa\": 150000,\n    \"rrsp_rrif\": 380000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 250000,\n    \"group_life\": 0\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.7,\n    \"income_years\": 4,\n    \"final_expenses\": 15000,\n    \"emergency_fund_months\": 0\n  }\n}\n```"
+   ]
+  },
+  {
+   "example": "e05_tom_weekly_pay",
+   "valid_json": true,
+   "stated_fields": 16,
+   "stated_correct": 16,
+   "stated_accuracy": 1.0,
+   "invented_values": 1,
+   "need_gold": 950000,
+   "need_extracted": 950000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [
+    [
+     "goals.income_years",
+     null,
+     15
+    ]
+   ],
+   "extracted": {
+    "insured": {
+     "name": "Tom",
+     "age": 38,
+     "annual_after_tax_income": 65000.0
+    },
+    "spouse": {
+     "name": "Mei-Ling",
+     "age": 36,
+     "annual_after_tax_income": 58000.0
+    },
+    "children": [
+     {
+      "name": "Lily",
+      "age": 7
+     }
+    ],
+    "mortgage_balance": 430000.0,
+    "other_debts": [
+     {
+      "description": "Car loan",
+      "balance": 22000.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 6000.0,
+     "non_registered_investments": 0,
+     "tfsa": 18000.0,
+     "rrsp_rrif": 27000.0
+    },
+    "existing_coverage": {
+     "individual_life": 0,
+     "group_life": 120000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.7,
+     "income_years": 15,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 20000.0,
+     "emergency_fund_months": 4,
+     "education_per_child": 50000.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 0
+    }
+   },
+   "calls": 1,
+   "seconds": 4.9,
+   "replies": [
+    "{\n  \"insured\": {\n    \"name\": \"Tom\",\n    \"age\": 38,\n    \"annual_after_tax_income\": 65000\n  },\n  \"spouse\": {\n    \"name\": \"Mei-Ling\",\n    \"age\": 36,\n    \"annual_after_tax_income\": 58000\n  },\n  \"children\": [\n    {\n      \"name\": \"Lily\",\n      \"age\": 7\n    }\n  ],\n  \"mortgage_balance\": 430000,\n  \"other_debts\": [\n    {\n      \"description\": \"Car loan\",\n      \"balance\": 22000\n    }\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 6000,\n    \"tfsa\": 18000,\n    \"rrsp_rrif\": 27000\n  },\n  \"existing_coverage\": {\n    \"group_life\": 120000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.7,\n    \"income_years\": 15,\n    \"pay_off_mortgage\": true,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 20000,\n    \"emergency_fund_months\": 4,\n    \"education_per_child\": 50000\n  }\n}"
+   ]
+  },
+  {
+   "example": "e06_fatima_keep_mortgage",
+   "valid_json": true,
+   "stated_fields": 21,
+   "stated_correct": 21,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 250000,
+   "need_extracted": 250000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Fatima",
+     "age": 36,
+     "annual_after_tax_income": 92000.0
+    },
+    "spouse": {
+     "name": "Omar",
+     "age": 38,
+     "annual_after_tax_income": 97000.0
+    },
+    "children": [
+     {
+      "name": "Adam",
+      "age": 4
+     },
+     {
+      "name": "Sara",
+      "age": 8
+     },
+     {
+      "name": "Yusuf",
+      "age": 10
+     }
+    ],
+    "mortgage_balance": 720000.0,
+    "other_debts": [
+     {
+      "description": "Car loan",
+      "balance": 16000.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 20000.0,
+     "non_registered_investments": 0,
+     "tfsa": 40000.0,
+     "rrsp_rrif": 0
+    },
+    "existing_coverage": {
+     "individual_life": 250000.0,
+     "group_life": 184000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.5,
+     "income_years": null,
+     "pay_off_mortgage": false,
+     "pay_off_other_debts": true,
+     "final_expenses": 20000.0,
+     "emergency_fund_months": 6,
+     "education_per_child": 25000.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 0
+    }
+   },
+   "calls": 1,
+   "seconds": 3.9,
+   "replies": [
+    "{\n  \"insured\": {\n    \"name\": \"Fatima\",\n    \"age\": 36,\n    \"annual_after_tax_income\": 92000\n  },\n  \"spouse\": {\n    \"name\": \"Omar\",\n    \"age\": 38,\n    \"annual_after_tax_income\": 97000\n  },\n  \"children\": [\n    {\n      \"name\": \"Yusuf\",\n      \"age\": 10\n    },\n    {\n      \"name\": \"Sara\",\n      \"age\": 8\n    },\n    {\n      \"name\": \"Adam\",\n      \"age\": 4\n    }\n  ],\n  \"mortgage_balance\": 720000,\n  \"other_debts\": [\n    {\n      \"description\": \"Car loan\",\n      \"balance\": 16000\n    }\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 20000,\n    \"tfsa\": 40000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 250000,\n    \"group_life\": 184000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.5,\n    \"income_years\": null,\n    \"pay_off_mortgage\": false,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 20000,\n    \"emergency_fund_months\": 6,\n    \"education_per_child\": 25000\n  }\n}"
+   ]
+  },
+  {
+   "example": "e07_kevin_shorthand",
+   "valid_json": true,
+   "stated_fields": 19,
+   "stated_correct": 19,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 1150000,
+   "need_extracted": 1150000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Kevin",
+     "age": 33,
+     "annual_after_tax_income": 81000.0
+    },
+    "spouse": {
+     "name": "Grace",
+     "age": 31,
+     "annual_after_tax_income": 54000.0
+    },
+    "children": [
+     {
+      "name": "Chloe",
+      "age": 0
+     },
+     {
+      "name": "Ethan",
+      "age": 2
+     }
+    ],
+    "mortgage_balance": 455000.0,
+    "other_debts": [
+     {
+      "description": "Line of credit",
+      "balance": 7500.0
+     },
+     {
+      "description": "Car loan",
+      "balance": 19000.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 11000.0,
+     "non_registered_investments": 0,
+     "tfsa": 6000.0,
+     "rrsp_rrif": 32000.0
+    },
+    "existing_coverage": {
+     "individual_life": 0.0,
+     "group_life": 230000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.7,
+     "income_years": null,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 20000.0,
+     "emergency_fund_months": 6,
+     "education_per_child": 40000.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 560.0
+    }
+   },
+   "calls": 1,
+   "seconds": 4.3,
+   "replies": [
+    "```json\n{\n  \"insured\": {\n    \"name\": \"Kevin\",\n    \"age\": 33,\n    \"annual_after_tax_income\": 81000\n  },\n  \"spouse\": {\n    \"name\": \"Grace\",\n    \"age\": 31,\n    \"annual_after_tax_income\": 54000\n  },\n  \"children\": [\n    {\n      \"name\": \"Ethan\",\n      \"age\": 2\n    },\n    {\n      \"name\": \"Chloe\",\n      \"age\": 0\n    }\n  ],\n  \"mortgage_balance\": 455000,\n  \"other_debts\": [\n    {\n      \"description\": \"Line of credit\",\n      \"balance\": 7500\n    },\n    {\n      \"description\": \"Car loan\",\n      \"balance\": 19000\n    }\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 11000,\n    \"tfsa\": 6000,\n    \"rrsp_rrif\": 32000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 0,\n    \"group_life\": 230000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.7,\n    \"pay_off_mortgage\": true,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 20000,\n    \"emergency_fund_months\": 6,\n    \"education_per_child\": 40000\n  },\n  \"government\": {\n    \"cpp_survivor_pension_monthly\": 560\n  }\n}\n```"
+   ]
+  },
+  {
+   "example": "e08_alex_single_dad",
+   "valid_json": true,
+   "stated_fields": 12,
+   "stated_correct": 12,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 550000,
+   "need_extracted": 550000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Alex",
+     "age": 27,
+     "annual_after_tax_income": 49000.0
+    },
+    "spouse": null,
+    "children": [
+     {
+      "name": "Mateo",
+      "age": 5
+     }
+    ],
+    "mortgage_balance": 0.0,
+    "other_debts": [
+     {
+      "description": "Student loan",
+      "balance": 21000.0
+     },
+     {
+      "description": "Credit card",
+      "balance": 3400.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 2500.0,
+     "non_registered_investments": 0,
+     "tfsa": 4000.0,
+     "rrsp_rrif": 0
+    },
+    "existing_coverage": {
+     "individual_life": 0.0,
+     "group_life": 49000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.8,
+     "income_years": null,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 15000.0,
+     "emergency_fund_months": 6,
+     "education_per_child": 0.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 0
+    }
+   },
+   "calls": 1,
+   "seconds": 5.0,
+   "replies": [
+    "{\n  \"insured\": {\n    \"name\": \"Alex\",\n    \"age\": 27,\n    \"annual_after_tax_income\": 49000\n  },\n  \"children\": [\n    {\n      \"name\": \"Mateo\",\n      \"age\": 5\n    }\n  ],\n  \"mortgage_balance\": 0,\n  \"other_debts\": [\n    {\n      \"description\": \"Student loan\",\n      \"balance\": 21000\n    },\n    {\n      \"description\": \"Credit card\",\n      \"balance\": 3400\n    }\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 2500,\n    \"tfsa\": 4000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 0,\n    \"group_life\": 49000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.8,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 15000,\n    \"emergency_fund_months\": 6,\n    \"education_per_child\": 0\n  }\n}"
+   ]
+  },
+  {
+   "example": "e09_sophie_high_income",
+   "valid_json": true,
+   "stated_fields": 23,
+   "stated_correct": 23,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 175000,
+   "need_extracted": 175000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Sophie",
+     "age": 44,
+     "annual_after_tax_income": 240000.0
+    },
+    "spouse": {
+     "name": "Luc",
+     "age": 46,
+     "annual_after_tax_income": 60000.0
+    },
+    "children": [
+     {
+      "name": "Julien",
+      "age": 11
+     },
+     {
+      "name": "Camille",
+      "age": 14
+     }
+    ],
+    "mortgage_balance": 1200000.0,
+    "other_debts": [
+     {
+      "description": "Line of credit",
+      "balance": 45000.0
+     }
+    ],
+    "assets": {
+     "cash_and_savings": 80000.0,
+     "non_registered_investments": 350000.0,
+     "tfsa": 190000.0,
+     "rrsp_rrif": 600000.0
+    },
+    "existing_coverage": {
+     "individual_life": 2000000.0,
+     "group_life": 100000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.6,
+     "income_years": 12,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 40000.0,
+     "emergency_fund_months": 6,
+     "education_per_child": 60000.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 780.0
+    }
+   },
+   "calls": 1,
+   "seconds": 3.4,
+   "replies": [
+    "{\n  \"insured\": {\n    \"name\": \"Sophie\",\n    \"age\": 44,\n    \"annual_after_tax_income\": 240000\n  },\n  \"spouse\": {\n    \"name\": \"Luc\",\n    \"age\": 46,\n    \"annual_after_tax_income\": 60000\n  },\n  \"children\": [\n    {\n      \"name\": \"Camille\",\n      \"age\": 14\n    },\n    {\n      \"name\": \"Julien\",\n      \"age\": 11\n    }\n  ],\n  \"mortgage_balance\": 1200000,\n  \"other_debts\": [\n    {\n      \"description\": \"Line of credit\",\n      \"balance\": 45000\n    }\n  ],\n  \"assets\": {\n    \"cash_and_savings\": 80000,\n    \"non_registered_investments\": 350000,\n    \"tfsa\": 190000,\n    \"rrsp_rrif\": 600000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 2000000,\n    \"group_life\": 100000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.6,\n    \"income_years\": 12,\n    \"pay_off_mortgage\": true,\n    \"pay_off_other_debts\": true,\n    \"final_expenses\": 40000,\n    \"emergency_fund_months\": 6,\n    \"education_per_child\": 60000\n  },\n  \"government\": {\n    \"cpp_survivor_pension_monthly\": 780\n  }\n}"
+   ]
+  },
+  {
+   "example": "e10_wei_stay_home_spouse",
+   "valid_json": true,
+   "stated_fields": 20,
+   "stated_correct": 20,
+   "stated_accuracy": 1.0,
+   "invented_values": 1,
+   "need_gold": 825000,
+   "need_extracted": 825000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [
+    [
+     "goals.income_years",
+     null,
+     16
+    ]
+   ],
+   "extracted": {
+    "insured": {
+     "name": "Wei",
+     "age": 40,
+     "annual_after_tax_income": 102000.0
+    },
+    "spouse": {
+     "name": "Jun",
+     "age": 42,
+     "annual_after_tax_income": 0.0
+    },
+    "children": [
+     {
+      "name": "Henry",
+      "age": 6
+     },
+     {
+      "name": "Olivia",
+      "age": 9
+     }
+    ],
+    "mortgage_balance": 560000.0,
+    "other_debts": [],
+    "assets": {
+     "cash_and_savings": 18000.0,
+     "non_registered_investments": 45000.0,
+     "tfsa": 70000.0,
+     "rrsp_rrif": 160000.0
+    },
+    "existing_coverage": {
+     "individual_life": 500000.0,
+     "group_life": 200000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.8,
+     "income_years": 16,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 20000.0,
+     "emergency_fund_months": 6,
+     "education_per_child": 45000.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 650.0
+    }
+   },
+   "calls": 1,
+   "seconds": 4.2,
+   "replies": [
+    "{\n  \"insured\": {\n    \"name\": \"Wei\",\n    \"age\": 40,\n    \"annual_after_tax_income\": 102000\n  },\n  \"spouse\": {\n    \"name\": \"Jun\",\n    \"age\": 42,\n    \"annual_after_tax_income\": 0\n  },\n  \"children\": [\n    {\"name\": \"Olivia\", \"age\": 9},\n    {\"name\": \"Henry\", \"age\": 6}\n  ],\n  \"mortgage_balance\": 560000,\n  \"assets\": {\n    \"cash_and_savings\": 18000,\n    \"non_registered_investments\": 45000,\n    \"tfsa\": 70000,\n    \"rrsp_rrif\": 160000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 500000,\n    \"group_life\": 200000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.8,\n    \"income_years\": 16,\n    \"pay_off_mortgage\": true,\n    \"education_per_child\": 45000,\n    \"emergency_fund_months\": 6,\n    \"final_expenses\": 20000\n  },\n  \"government\": {\n    \"cpp_survivor_pension_monthly\": 650\n  }\n}"
+   ]
+  },
+  {
+   "example": "e11_nadia_correction",
+   "valid_json": true,
+   "stated_fields": 17,
+   "stated_correct": 17,
+   "stated_accuracy": 1.0,
+   "invented_values": 0,
+   "need_gold": 125000,
+   "need_extracted": 125000,
+   "need_matches": true,
+   "wrong": [],
+   "invented": [],
+   "extracted": {
+    "insured": {
+     "name": "Nadia",
+     "age": 50,
+     "annual_after_tax_income": 76000.0
+    },
+    "spouse": {
+     "name": "Sam",
+     "age": 53,
+     "annual_after_tax_income": 70000.0
+    },
+    "children": [
+     {
+      "name": "Leo",
+      "age": 20
+     }
+    ],
+    "mortgage_balance": 215000.0,
+    "other_debts": [],
+    "assets": {
+     "cash_and_savings": 35000.0,
+     "non_registered_investments": 0,
+     "tfsa": 60000.0,
+     "rrsp_rrif": 220000.0
+    },
+    "existing_coverage": {
+     "individual_life": 150000.0,
+     "group_life": 76000.0
+    },
+    "goals": {
+     "income_replacement_ratio": 0.5,
+     "income_years": 5,
+     "pay_off_mortgage": true,
+     "pay_off_other_debts": true,
+     "final_expenses": 20000.0,
+     "emergency_fund_months": 3,
+     "education_per_child": 0.0
+    },
+    "government": {
+     "cpp_death_benefit": 2500,
+     "cpp_children_benefit_monthly": 307.81,
+     "cpp_survivor_pension_monthly": 0
+    }
+   },
+   "calls": 1,
+   "seconds": 4.9,
+   "replies": [
+    "```json\n{\n  \"insured\": {\n    \"name\": \"Nadia\",\n    \"age\": 50,\n    \"annual_after_tax_income\": 76000\n  },\n  \"spouse\": {\n    \"name\": \"Sam\",\n    \"age\": 53,\n    \"annual_after_tax_income\": 70000\n  },\n  \"children\": [\n    {\n      \"name\": \"Leo\",\n      \"age\": 20\n    }\n  ],\n  \"mortgage_balance\": 215000,\n  \"assets\": {\n    \"cash_and_savings\": 35000,\n    \"tfsa\": 60000,\n    \"rrsp_rrif\": 220000\n  },\n  \"existing_coverage\": {\n    \"individual_life\": 150000,\n    \"group_life\": 76000\n  },\n  \"goals\": {\n    \"income_replacement_ratio\": 0.5,\n    \"income_years\": 5,\n    \"pay_off_mortgage\": true,\n    \"education_per_child\": 0,\n    \"emergency_fund_months\": 3,\n    \"final_expenses\": 20000\n  }\n}\n```"
+   ]
+  }
+ ],
+ "explanation": [
+  {
+   "example": "pre_retirement_couple",
+   "attempts": 2,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 13.9,
+   "draft": "Robert's needs analysis looks at what his family would need if he died. The total needs come to $450,440. Final expenses of $25,000 cover the funeral, legal and estate costs. A $90,000 payment would clear the full mortgage balance. A $14,250 emergency fund covers three months of the target family income. Income replacement of $321,190 is meant to replace 60% of Robert's after-tax income of $57,000 a year for seven years. It is adjusted for 2% inflation, reduced by the CPP survivor pension, and valued today at a 4% return.\n\nThe family has $637,500 in resources. These include $285,000 in liquid assets, $300,000 in personal life insurance, $50,000 in group life insurance through his employer, and a one-time CPP death benefit of $2,500. Robert's registered savings of $420,000 are not counted as money available, so they can be rolled over to Linda and keep their tax-deferred status.\n\nOn these figures, there is no net shortfall, and the surplus is $187,060. The needs are still fully met without the group coverage.\n\nGroup life insurance ends if Robert leaves his job, so any job change should prompt a review of that amount. Linda's own after-tax income of $40,000 a year is not counted as an offset, so the analysis should be revisited if her income is unusually high, irregular, or about to change.",
+   "replies": [
+    "Robert's needs analysis looks at what his family would need if he died. The total needs come to about $450,000. Final expenses of $25,000 cover the funeral, legal and estate costs. A $90,000 payment would clear the full mortgage balance. A $14,250 emergency fund equals three months of the target family income. Income replacement of $321,190 is meant to replace 60% of Robert's after-tax income of $57,000 a year for seven years. It accounts for inflation and the CPP survivor pension, and it is valued in today's dollars.\n\nThe family has about $637,500 in resources. These include $285,000 in liquid assets, $300,000 in personal life insurance, $50,000 in group life insurance through his employer, and a one-time CPP death benefit of $2,500. Robert's registered savings of $420,000 are not counted, so they can pass to Linda without losing their tax-deferred status.\n\nOn these figures, there is no net shortfall, and the surplus is $187,060. The needs are still fully met without the group coverage.\n\nGroup life insurance ends if Robert leaves his job, so any change in his employment should prompt a review of that amount. Linda's own income is also not counted, so the analysis should be revisited if her income is unusually high, irregular, or about to change.",
+    "Robert's needs analysis looks at what his family would need if he died. The total needs come to $450,440. Final expenses of $25,000 cover the funeral, legal and estate costs. A $90,000 payment would clear the full mortgage balance. A $14,250 emergency fund covers three months of the target family income. Income replacement of $321,190 is meant to replace 60% of Robert's after-tax income of $57,000 a year for seven years. It is adjusted for 2% inflation, reduced by the CPP survivor pension, and valued today at a 4% return.\n\nThe family has $637,500 in resources. These include $285,000 in liquid assets, $300,000 in personal life insurance, $50,000 in group life insurance through his employer, and a one-time CPP death benefit of $2,500. Robert's registered savings of $420,000 are not counted as money available, so they can be rolled over to Linda and keep their tax-deferred status.\n\nOn these figures, there is no net shortfall, and the surplus is $187,060. The needs are still fully met without the group coverage.\n\nGroup life insurance ends if Robert leaves his job, so any job change should prompt a review of that amount. Linda's own after-tax income of $40,000 a year is not counted as an offset, so the analysis should be revisited if her income is unusually high, irregular, or about to change."
+   ]
+  },
+  {
+   "example": "single_parent",
+   "attempts": 2,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 10.2,
+   "draft": "Sarah's needs analysis estimates what her family would need if she died, and compares that with what they already have. Her total needs come to $815,066. These include $20,000 for final expenses such as the funeral, legal work and estate costs, and $280,000 to pay off the full mortgage balance. There is also $9,000 to pay off her line of credit, and $24,800 for an emergency fund, equal to six months of target family income. The plan sets aside $47,184 for the children's education and $434,082 to replace income for 10 years, based on 80% of her after-tax income of $49,600 a year, less the children's CPP benefits.\n\nAgainst those needs, the family has $370,500 in resources: $58,000 in cash, savings and investments, $250,000 in personal life insurance, $60,000 in group coverage through her employer, and a one-time CPP death benefit of $2,500. That leaves a net need of $444,566, or $450,000 rounded.\n\nThe $60,000 of group coverage ends if Sarah leaves her job. Without it, the net need would be $504,566.\n\nHer $85,000 RRSP/RRIF is not counted, because there is no spouse to roll it over to. Its tax on death should be reviewed with Sarah before any of it is counted.",
+   "replies": [
+    "Sarah's needs analysis estimates what her family would need if she died, compared with what they already have. Her total needs come to about $815,000. These include $20,000 for final expenses like the funeral, legal work and estate costs, and $280,000 to pay off the mortgage. There is also $9,000 to clear her line of credit, and $24,800 as an emergency fund, equal to six months of target family income. The plan sets aside $47,184 for the children's education and $434,082 to replace about 10 years of after-tax income of $49,600 a year, less the children's CPP benefits.\n\nAgainst those needs, the family has about $370,500 in resources. These are $58,000 in savings and investments, $250,000 in personal life insurance, $60,000 in group coverage through her employer, and a one-time CPP death benefit of $2,500. That leaves a net need of about $450,000.\n\nThe $60,000 of group coverage ends if Sarah leaves her job. Without it, the net need would be $504,566.\n\nHer $85,000 RRSP/RRIF is not counted, because there is no spouse to roll it over to. Its tax on death should be reviewed with Sarah before any of it is counted.",
+    "Sarah's needs analysis estimates what her family would need if she died, and compares that with what they already have. Her total needs come to $815,066. These include $20,000 for final expenses such as the funeral, legal work and estate costs, and $280,000 to pay off the full mortgage balance. There is also $9,000 to pay off her line of credit, and $24,800 for an emergency fund, equal to six months of target family income. The plan sets aside $47,184 for the children's education and $434,082 to replace income for 10 years, based on 80% of her after-tax income of $49,600 a year, less the children's CPP benefits.\n\nAgainst those needs, the family has $370,500 in resources: $58,000 in cash, savings and investments, $250,000 in personal life insurance, $60,000 in group coverage through her employer, and a one-time CPP death benefit of $2,500. That leaves a net need of $444,566, or $450,000 rounded.\n\nThe $60,000 of group coverage ends if Sarah leaves her job. Without it, the net need would be $504,566.\n\nHer $85,000 RRSP/RRIF is not counted, because there is no spouse to roll it over to. Its tax on death should be reviewed with Sarah before any of it is counted."
+   ]
+  },
+  {
+   "example": "young_family",
+   "attempts": 1,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 5.9,
+   "draft": "Daniel's needs analysis shows that his family would need about $1.15 million in life insurance to cover the costs and income gaps his death would leave. The total needs come to $1,376,707, and the family has $229,500 in resources to offset them.\n\nThe largest item is $722,863 for income replacement. This is meant to replace about 70% of Daniel's after-tax income of $54,600 a year for 21 years, adjusted for inflation and reduced by expected CPP survivor and children's benefits. The $520,000 mortgage payoff would clear the home loan, and the $18,000 would repay the car loan. The $27,300 emergency fund would cover six months of family income, and $68,544 would help fund the children's education. The $20,000 for final expenses would pay for the funeral, legal and estate costs.\n\nThe resources include $37,000 in savings and investments, $190,000 in group life insurance through Daniel's employer, and a $2,500 CPP death benefit. Group coverage ends if Daniel leaves his job. Without it, the need would rise to about $1.34 million. The $40,000 in RRSP/RRIF savings is not counted, so it can stay tax-deferred for Mei. Mei's own income is also not counted as an offset. The 21-year income period was assumed because no term was given.",
+   "replies": [
+    "Daniel's needs analysis shows that his family would need about $1.15 million in life insurance to cover the costs and income gaps his death would leave. The total needs come to $1,376,707, and the family has $229,500 in resources to offset them.\n\nThe largest item is $722,863 for income replacement. This is meant to replace about 70% of Daniel's after-tax income of $54,600 a year for 21 years, adjusted for inflation and reduced by expected CPP survivor and children's benefits. The $520,000 mortgage payoff would clear the home loan, and the $18,000 would repay the car loan. The $27,300 emergency fund would cover six months of family income, and $68,544 would help fund the children's education. The $20,000 for final expenses would pay for the funeral, legal and estate costs.\n\nThe resources include $37,000 in savings and investments, $190,000 in group life insurance through Daniel's employer, and a $2,500 CPP death benefit. Group coverage ends if Daniel leaves his job. Without it, the need would rise to about $1.34 million. The $40,000 in RRSP/RRIF savings is not counted, so it can stay tax-deferred for Mei. Mei's own income is also not counted as an offset. The 21-year income period was assumed because no term was given."
+   ]
+  },
+  {
+   "example": "e01_priya_twins",
+   "attempts": 1,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 5.7,
+   "draft": "This draft summarizes Priya's life insurance needs analysis for advisor review before it goes to her.\n\nThe analysis estimates what her family would need if she died. The largest item is income replacement of about $754,459, which would replace 75% of her after-tax income of $48,000 a year for 22 years. The mortgage payoff of $610,000 would clear the full mortgage balance. Education funds of about $58,826 would help pay for the children's schooling. Final expenses of $20,000 cover funeral, legal and estate costs. The $12,000 for other debts would pay off the line of credit. The $24,000 emergency fund would cover about six months of target family income.\n\nAgainst these needs, the family has about $196,500 in resources: $24,000 in liquid assets, $170,000 in employer group life insurance, and a $2,500 CPP death benefit.\n\nThe net gap is about $1.3 million. Group coverage ends if Priya leaves her job. Without it, the gap would be about $1.45 million, so it's worth reviewing whether her coverage would continue if she changed employers.\n\nAdvisor notes: no income term was given, so 22 years was assumed. Arjun's income of $71,000 is not counted as an offset. Please review this if his income is unusually high, irregular, or about to change.",
+   "replies": [
+    "This draft summarizes Priya's life insurance needs analysis for advisor review before it goes to her.\n\nThe analysis estimates what her family would need if she died. The largest item is income replacement of about $754,459, which would replace 75% of her after-tax income of $48,000 a year for 22 years. The mortgage payoff of $610,000 would clear the full mortgage balance. Education funds of about $58,826 would help pay for the children's schooling. Final expenses of $20,000 cover funeral, legal and estate costs. The $12,000 for other debts would pay off the line of credit. The $24,000 emergency fund would cover about six months of target family income.\n\nAgainst these needs, the family has about $196,500 in resources: $24,000 in liquid assets, $170,000 in employer group life insurance, and a $2,500 CPP death benefit.\n\nThe net gap is about $1.3 million. Group coverage ends if Priya leaves her job. Without it, the gap would be about $1.45 million, so it's worth reviewing whether her coverage would continue if she changed employers.\n\nAdvisor notes: no income term was given, so 22 years was assumed. Arjun's income of $71,000 is not counted as an offset. Please review this if his income is unusually high, irregular, or about to change."
+   ]
+  },
+  {
+   "example": "e02_marco_single",
+   "attempts": 1,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 6.0,
+   "draft": "Marco's analysis estimates what his family would need if he died, and how much is already covered. Total needs come to $666,081. These include $25,000 for final expenses such as funeral, legal and estate costs, $305,000 to pay off the mortgage, and $14,500 to clear the car loan. The largest item, $321,581, replaces income: 40% of his after-tax pay, $35,040 a year, for 10 years. That amount rises with 2% inflation and is valued today at a 4% return.\n\nExisting resources total $275,500. These are $173,000 in cash, savings, non-registered investments and a TFSA, $100,000 in personally owned life insurance, and a one-time $2,500 CPP death benefit paid to the estate.\n\nThe net need is $390,581, which the analysis rounds to $400,000, with no surplus.\n\nTwo points need attention. His $140,000 RRSP/RRIF is not counted, because there is no spouse to roll it to. The tax on death should be reviewed with Marco before any of it is counted. The net need also excludes group coverage. If Marco has coverage through work, it ends if he changes jobs, so it should not be relied on without confirmation.",
+   "replies": [
+    "Marco's analysis estimates what his family would need if he died, and how much is already covered. Total needs come to $666,081. These include $25,000 for final expenses such as funeral, legal and estate costs, $305,000 to pay off the mortgage, and $14,500 to clear the car loan. The largest item, $321,581, replaces income: 40% of his after-tax pay, $35,040 a year, for 10 years. That amount rises with 2% inflation and is valued today at a 4% return.\n\nExisting resources total $275,500. These are $173,000 in cash, savings, non-registered investments and a TFSA, $100,000 in personally owned life insurance, and a one-time $2,500 CPP death benefit paid to the estate.\n\nThe net need is $390,581, which the analysis rounds to $400,000, with no surplus.\n\nTwo points need attention. His $140,000 RRSP/RRIF is not counted, because there is no spouse to roll it to. The tax on death should be reviewed with Marco before any of it is counted. The net need also excludes group coverage. If Marco has coverage through work, it ends if he changes jobs, so it should not be relied on without confirmation."
+   ]
+  },
+  {
+   "example": "e03_helen_older_kids",
+   "attempts": 2,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 11.4,
+   "draft": "Helen's needs analysis estimates how much her family would need if she died, then compares that with the resources already in place. Total needs are $760,719:\n\n- **Final expenses ($30,000):** funeral, legal and estate costs.\n- **Mortgage payoff ($180,000):** clears the full mortgage so the family isn't carrying it.\n- **Other debts ($35,000):** pays off the HELOC.\n- **Emergency fund ($16,500):** three months of target family income for unexpected costs.\n- **Education funds ($59,426):** about $30,000 per child in today's dollars, adjusted for future school costs.\n- **Income replacement ($439,793):** replaces 60% of Helen's after-tax income ($66,000 a year) for eight years, less CPP survivor and children's benefits, so the household can keep running while the children are young.\n\nResources total $877,500: liquid assets ($225,000), personal life insurance ($500,000), group life insurance ($150,000) and a CPP death benefit ($2,500). This leaves no net shortfall and a surplus of $116,781.\n\nHowever, group coverage ends if Helen changes jobs. Without it, the shortfall would be $33,219. Registered savings ($310,000) and Paul's after-tax income ($45,000 a year) are not counted in these figures. The advisor should review both with the client, especially if Paul's income is unusually high, irregular or about to change.",
+   "replies": [
+    "Helen's needs analysis estimates how much her family would need if she died, then compares that with the resources already in place. Total needs are about $761,000:\n\n- **Final expenses ($30,000):** funeral, legal and estate costs.\n- **Mortgage payoff ($180,000):** clears the full mortgage so the family isn't carrying it.\n- **Other debts ($35,000):** pays off the HELOC.\n- **Emergency fund ($16,500):** about three months of target family income for unexpected costs.\n- **Education funds ($59,426):** about $30,000 per child in today's dollars, adjusted for future school costs.\n- **Income replacement ($439,793):** replaces about 60% of Helen's after-tax income for eight years, less CPP survivor and children's benefits, so the household can keep running while the children are young.\n\nResources total $877,500: liquid assets ($225,000), personal life insurance ($500,000), group life insurance ($150,000) and a CPP death benefit ($2,500). This leaves no net shortfall and a surplus of $116,781.\n\nHowever, group coverage ends if Helen changes jobs. Without it, the shortfall would be $33,219. Registered savings ($310,000) and Paul's income are not counted in these figures, so the advisor should review both with the client.",
+    "Helen's needs analysis estimates how much her family would need if she died, then compares that with the resources already in place. Total needs are $760,719:\n\n- **Final expenses ($30,000):** funeral, legal and estate costs.\n- **Mortgage payoff ($180,000):** clears the full mortgage so the family isn't carrying it.\n- **Other debts ($35,000):** pays off the HELOC.\n- **Emergency fund ($16,500):** three months of target family income for unexpected costs.\n- **Education funds ($59,426):** about $30,000 per child in today's dollars, adjusted for future school costs.\n- **Income replacement ($439,793):** replaces 60% of Helen's after-tax income ($66,000 a year) for eight years, less CPP survivor and children's benefits, so the household can keep running while the children are young.\n\nResources total $877,500: liquid assets ($225,000), personal life insurance ($500,000), group life insurance ($150,000) and a CPP death benefit ($2,500). This leaves no net shortfall and a surplus of $116,781.\n\nHowever, group coverage ends if Helen changes jobs. Without it, the shortfall would be $33,219. Registered savings ($310,000) and Paul's after-tax income ($45,000 a year) are not counted in these figures. The advisor should review both with the client, especially if Paul's income is unusually high, irregular or about to change."
+   ]
+  },
+  {
+   "example": "e04_raj_paid_off",
+   "attempts": 2,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 11.1,
+   "draft": "Raj's needs analysis estimates what his family would need if he died and compares that with the resources already in place. The plan sets aside $15,000 for final expenses, which cover funeral, legal and estate costs. It also sets aside $184,978 for income replacement. This would replace 70% of his after-tax income of $47,600 a year for four years, adjusted for 2% inflation and valued today using a 4% return. Together, the needs total $199,978.\n\nOn the resource side, Raj has $415,000 in liquid assets, including cash, savings, non-registered investments and his TFSA. He also has $250,000 in personally owned life insurance and a one-time CPP death benefit of $2,500. These total $667,500, which is more than the needs. That leaves a surplus of $467,522 and no net need.\n\nThe analysis does not count his RRSP/RRIF of $380,000. On death, these savings are usually best rolled over to a spouse rather than withdrawn, so they are not treated as money available to meet the need. The result also does not depend on group coverage. If Raj has coverage through an employer, it ends if he changes jobs, so it should not be relied on long term.\n\nThis draft is for advisor review and does not recommend any product or insurer.",
+   "replies": [
+    "Raj's needs analysis estimates what his family would need if he died and compares that with the resources already in place. The plan sets aside $15,000 for final expenses, which cover funeral, legal and estate costs. It also sets aside about $185,000 for income replacement. This would replace 70% of his after-tax income of $47,600 a year for four years, adjusted for 2% inflation and valued today using a 4% return. Together, the needs total about $200,000.\n\nOn the resource side, Raj has about $415,000 in liquid assets, including cash, savings, non-registered investments and his TFSA. He also has $250,000 in personally owned life insurance and a one-time CPP death benefit of $2,500. These total $667,500, which is more than the needs. That leaves a surplus of about $467,500 and no net need.\n\nThe analysis does not count his RRSP/RRIF of $380,000. On death, these savings are usually best rolled over to a spouse rather than withdrawn, so they are not treated as money available to meet the need. The result also does not depend on group coverage. If Raj has coverage through an employer, it ends if he changes jobs, so it should not be relied on long term.\n\nThis draft is for advisor review and does not recommend any product or insurer.",
+    "Raj's needs analysis estimates what his family would need if he died and compares that with the resources already in place. The plan sets aside $15,000 for final expenses, which cover funeral, legal and estate costs. It also sets aside $184,978 for income replacement. This would replace 70% of his after-tax income of $47,600 a year for four years, adjusted for 2% inflation and valued today using a 4% return. Together, the needs total $199,978.\n\nOn the resource side, Raj has $415,000 in liquid assets, including cash, savings, non-registered investments and his TFSA. He also has $250,000 in personally owned life insurance and a one-time CPP death benefit of $2,500. These total $667,500, which is more than the needs. That leaves a surplus of $467,522 and no net need.\n\nThe analysis does not count his RRSP/RRIF of $380,000. On death, these savings are usually best rolled over to a spouse rather than withdrawn, so they are not treated as money available to meet the need. The result also does not depend on group coverage. If Raj has coverage through an employer, it ends if he changes jobs, so it should not be relied on long term.\n\nThis draft is for advisor review and does not recommend any product or insurer."
+   ]
+  },
+  {
+   "example": "e05_tom_weekly_pay",
+   "attempts": 1,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 6.5,
+   "draft": "Tom's needs analysis totals about $1.09 million for the costs his family would face if he died. This includes $20,000 for final expenses such as funeral, legal and estate costs, and $430,000 to pay off the mortgage. The car loan accounts for $22,000. An emergency fund of about $15,167 would cover four months of target family income. Education funds of about $44,959 are based on $50,000 per child in today's dollars. The largest item, about $560,917, would replace 70% of after-tax income ($45,500 a year) for 15 years.\n\nThe family has about $146,500 in resources: $24,000 in liquid assets, $120,000 of group life insurance from Tom's employer, and a $2,500 CPP death benefit. After these are applied, the net need is about $950,000, with no surplus.\n\nThe group coverage ends if Tom leaves his job. Without it, the net need would be about $1.07 million.\n\nPlease confirm these assumptions. The 15-year income period was not specified and was set to run until the youngest child turns 22. The $27,000 RRSP/RRIF is not counted, so the registered savings can roll over to Mei-Ling without losing tax-deferred status. Mei-Ling's own after-tax income of $58,000 is not used as an offset. This should be reviewed if her income is unusually high, irregular, or about to change.",
+   "replies": [
+    "Tom's needs analysis totals about $1.09 million for the costs his family would face if he died. This includes $20,000 for final expenses such as funeral, legal and estate costs, and $430,000 to pay off the mortgage. The car loan accounts for $22,000. An emergency fund of about $15,167 would cover four months of target family income. Education funds of about $44,959 are based on $50,000 per child in today's dollars. The largest item, about $560,917, would replace 70% of after-tax income ($45,500 a year) for 15 years.\n\nThe family has about $146,500 in resources: $24,000 in liquid assets, $120,000 of group life insurance from Tom's employer, and a $2,500 CPP death benefit. After these are applied, the net need is about $950,000, with no surplus.\n\nThe group coverage ends if Tom leaves his job. Without it, the net need would be about $1.07 million.\n\nPlease confirm these assumptions. The 15-year income period was not specified and was set to run until the youngest child turns 22. The $27,000 RRSP/RRIF is not counted, so the registered savings can roll over to Mei-Ling without losing tax-deferred status. Mei-Ling's own after-tax income of $58,000 is not used as an offset. This should be reviewed if her income is unusually high, irregular, or about to change."
+   ]
+  },
+  {
+   "example": "e06_fatima_keep_mortgage",
+   "attempts": 2,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 14.7,
+   "draft": "Fatima's needs analysis estimates how much life insurance her family would need if she died. Her family's total needs come to $725,006. These include $20,000 for final expenses such as the funeral, legal and estate costs, and $16,000 to pay off the car loan. A $23,000 emergency fund covers six months of target family income. $67,675 is set aside for education, at $25,000 per child in today's dollars. The largest item, $598,331, is for income replacement. It replaces half of Fatima's $46,000 yearly after-tax income for 18 years, less CPP children's benefits.\n\nAgainst these needs, the resources total $496,500. They include $60,000 in savings and investments, $250,000 of personally owned life insurance, $184,000 of employer group life insurance, and a $2,500 CPP death benefit. That leaves a net need of $228,506, which the report rounds to $250,000.\n\nTwo points need attention. Group coverage ends if Fatima changes jobs, and without it the net need would be $412,506. Also, Omar's own income of $97,000 a year is not counted as an offset, so the advisor should review that if his income is unusually high, irregular, or about to change. The 18-year income period is an assumption, since no period was given.\n\n---\n\n*Note for advisor: I used the exact figures from the data instead of rounded versions, so every number matches the source directly.*",
+   "replies": [
+    "Fatima's needs analysis estimates how much life insurance her family would need if she died. Her family's total needs come to about $725,000. These include $20,000 for final expenses such as the funeral, legal and estate costs, and $16,000 to pay off the car loan. A $23,000 emergency fund covers about six months of target family income. About $68,000 is set aside for education, at $25,000 per child in today's dollars. The largest item, about $600,000, is for income replacement, which replaces half of her $46,000 yearly after-tax income for 18 years, less CPP children's benefits.\n\nAgainst these needs, the resources total about $496,500. They include about $60,000 in savings and investments, $250,000 of personally owned life insurance, $184,000 of employer group life insurance, and a $2,500 CPP death benefit. That leaves a net need of about $228,500, which the report rounds to $250,000.\n\nTwo points need attention. Group coverage ends if Fatima changes jobs, and without it the net need would be about $412,500. Also, Omar's own income of $97,000 a year is not counted as an offset, so the advisor should review that if his income is unusually high, irregular, or about to change. The 18-year income period is an assumption, since no period was given.",
+    "Fatima's needs analysis estimates how much life insurance her family would need if she died. Her family's total needs come to $725,006. These include $20,000 for final expenses such as the funeral, legal and estate costs, and $16,000 to pay off the car loan. A $23,000 emergency fund covers six months of target family income. $67,675 is set aside for education, at $25,000 per child in today's dollars. The largest item, $598,331, is for income replacement. It replaces half of Fatima's $46,000 yearly after-tax income for 18 years, less CPP children's benefits.\n\nAgainst these needs, the resources total $496,500. They include $60,000 in savings and investments, $250,000 of personally owned life insurance, $184,000 of employer group life insurance, and a $2,500 CPP death benefit. That leaves a net need of $228,506, which the report rounds to $250,000.\n\nTwo points need attention. Group coverage ends if Fatima changes jobs, and without it the net need would be $412,506. Also, Omar's own income of $97,000 a year is not counted as an offset, so the advisor should review that if his income is unusually high, irregular, or about to change. The 18-year income period is an assumption, since no period was given.\n\n---\n\n*Note for advisor: I used the exact figures from the data instead of rounded versions, so every number matches the source directly.*"
+   ]
+  },
+  {
+   "example": "e07_kevin_shorthand",
+   "attempts": 2,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 11.3,
+   "draft": "Kevin's needs analysis shows a total need of $1,393,352, or about $1.39 million. The analysis counts $249,500 in resources, which leaves a net need of about $1.15 million.\n\nThe needs break down as follows. $20,000 covers final expenses such as the funeral, legal work and estate costs. $455,000 would pay off the mortgage in full. $26,500 would clear the line of credit and car loan. $28,350 would form an emergency fund, equal to six months of the family's target income. $67,885 would be set aside for the children's education. $795,617 would replace Kevin's after-tax income for 22 years, so the family can keep up its standard of living.\n\nThe resources counted are $17,000 in cash, savings and investments, a $2,500 one-time CPP death benefit, and $230,000 of group life insurance through Kevin's employer. The group coverage ends if Kevin leaves that job. Without it, the net need would rise to about $1.37 million.\n\nSeveral assumptions should be confirmed with the client. The 22-year income period was chosen because no term was given. The $32,000 RRSP/RRIF is not counted, so that registered savings can roll to Grace tax-deferred. Grace's own income of $54,000 a year is not offset against the need. If her income is unusually high, irregular or about to change, this should be reviewed.",
+   "replies": [
+    "Kevin's needs analysis shows a total need of about $1.39 million. The analysis counts about $250,000 in resources, which leaves a net need of about $1.15 million.\n\nThe needs break down as follows. About $20,000 covers final expenses such as the funeral, legal work and estate costs. $455,000 would pay off the mortgage in full. $26,500 would clear the line of credit and car loan. $28,350 would form an emergency fund, equal to six months of the family's target income. $67,885 would be set aside for the children's education. About $795,600 would replace Kevin's after-tax income for 22 years, so the family can keep up its standard of living.\n\nThe resources counted are $17,000 in cash, savings and investments, a $2,500 one-time CPP death benefit, and $230,000 of group life insurance through Kevin's employer. The group coverage ends if Kevin leaves that job. Without it, the net need would rise to about $1.37 million.\n\nSeveral assumptions should be confirmed with the client. The 22-year income period was chosen because no term was given. The $32,000 RRSP/RRIF is not counted, so that registered savings can roll to Grace tax-deferred. Grace's own income of $54,000 a year is not offset against the need. If her income is unusually high, irregular or about to change, this should be reviewed.",
+    "Kevin's needs analysis shows a total need of $1,393,352, or about $1.39 million. The analysis counts $249,500 in resources, which leaves a net need of about $1.15 million.\n\nThe needs break down as follows. $20,000 covers final expenses such as the funeral, legal work and estate costs. $455,000 would pay off the mortgage in full. $26,500 would clear the line of credit and car loan. $28,350 would form an emergency fund, equal to six months of the family's target income. $67,885 would be set aside for the children's education. $795,617 would replace Kevin's after-tax income for 22 years, so the family can keep up its standard of living.\n\nThe resources counted are $17,000 in cash, savings and investments, a $2,500 one-time CPP death benefit, and $230,000 of group life insurance through Kevin's employer. The group coverage ends if Kevin leaves that job. Without it, the net need would rise to about $1.37 million.\n\nSeveral assumptions should be confirmed with the client. The 22-year income period was chosen because no term was given. The $32,000 RRSP/RRIF is not counted, so that registered savings can roll to Grace tax-deferred. Grace's own income of $54,000 a year is not offset against the need. If her income is unusually high, irregular or about to change, this should be reviewed."
+   ]
+  },
+  {
+   "example": "e08_alex_single_dad",
+   "attempts": 2,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 15.4,
+   "draft": "This summary looks at how much money Alex's family would need if Alex died, and how existing resources would cover it.\n\nTotal needs come to $589,253. Final expenses of $15,000 cover the funeral, legal work and estate costs. Other debts of $24,400 would pay off the student loan and credit card. An emergency fund of $19,600 gives the family six months of target income to cover day-to-day life.\n\nThe largest need is income replacement of $530,253. It is meant to replace 80% of Alex's after-tax income of $39,200 a year for 17 years, with payments rising 2% a year for inflation. CPP children's benefits reduce this amount until each child turns 18, and the result is valued today using a 4% return. The 17-year period is an assumption, since no income term was given. It runs until the youngest child turns 22.\n\nResources total $58,000: $6,500 in liquid assets, $49,000 of employer group life insurance, and a one-time $2,500 CPP death benefit. After these, the net need is $531,253. Group coverage ends if Alex leaves the job. Without it, the net need would be $580,253.\n\nPlease confirm the 17-year assumption and the group coverage details before this goes to the client.",
+   "replies": [
+    "This summary covers how much money Alex's family would need if Alex died. Total needs come to about $589,000. Final expenses of $15,000 cover the funeral, legal work and estate costs. About $24,400 would pay off the student loan and credit card. A $19,600 emergency fund would give the family about six months of target income. The largest need, about $530,000, replaces income. It assumes 80% of Alex's after-tax income of $39,200 a year, adjusted for 2% inflation, for 17 years. CPP children's benefits reduce that amount until each child turns 18, and the result is shown in today's dollars using a 4% return. The 17-year period is an assumption, since no income term was given. It runs until the youngest child turns 22.\n\nResources total $58,000. These are about $6,500 in savings and investments, about $49,000 of employer group life insurance, and a one-time CPP death benefit of $2,500. After these resources, the net need is about $531,000. The group coverage ends if Alex leaves the job. Without it, the net need would be about $580,000.\n\nPlease confirm the 17-year assumption and the group coverage details before this goes to the client.",
+    "This summary looks at how much money Alex's family would need if Alex died, and how existing resources would cover it.\n\nTotal needs come to $589,253. Final expenses of $15,000 cover the funeral, legal work and estate costs. Other debts of $24,400 would pay off the student loan and credit card. An emergency fund of $19,600 gives the family six months of target income to cover day-to-day life.\n\nThe largest need is income replacement of $530,253. It is meant to replace 80% of Alex's after-tax income of $39,200 a year for 17 years, with payments rising 2% a year for inflation. CPP children's benefits reduce this amount until each child turns 18, and the result is valued today using a 4% return. The 17-year period is an assumption, since no income term was given. It runs until the youngest child turns 22.\n\nResources total $58,000: $6,500 in liquid assets, $49,000 of employer group life insurance, and a one-time $2,500 CPP death benefit. After these, the net need is $531,253. Group coverage ends if Alex leaves the job. Without it, the net need would be $580,253.\n\nPlease confirm the 17-year assumption and the group coverage details before this goes to the client."
+   ]
+  },
+  {
+   "example": "e09_sophie_high_income",
+   "attempts": 2,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 13.6,
+   "draft": "Sophie's needs analysis shows total needs of $2,887,322 and total resources of $2,722,500, leaving a net gap of $164,822, or about $175,000 when rounded. The largest need is the $1,200,000 mortgage payoff, which clears the home loan so the family isn't left carrying that debt. Income replacement of $1,416,520 is meant to replace 60% of Sophie's $144,000 after-tax yearly income for 12 years, reduced by CPP survivor and children's benefits. The other needs cover final expenses of $40,000, the $45,000 line of credit, an emergency fund of $72,000 for six months of family income, and education funds of $113,802.\n\nResources include liquid assets of $620,000, existing personal life insurance of $2,000,000, group coverage of $100,000, and a CPP death benefit of $2,500. The $600,000 in RRSP/RRIF savings is not counted, so those funds can pass to Luc tax-deferred. Group coverage ends if Sophie leaves her job. Without it, the net gap would be $264,822. Luc's own $60,000 after-tax income is also not counted, but this should be reviewed if his income is unusually high, irregular, or about to change.",
+   "replies": [
+    "Sophie's needs analysis shows total needs of about $2.89 million and total resources of about $2.72 million, leaving a gap of about $175,000. The largest need is the mortgage payoff of $1.2 million, which clears the home loan so the family isn't left carrying that debt. Income replacement of about $1.42 million is meant to replace 60% of Sophie's $144,000 after-tax yearly income for 12 years, adjusted for inflation and reduced by CPP survivor and children's benefits. The other needs cover final expenses of $40,000, the $45,000 line of credit, an emergency fund of $72,000 for six months of family income, and education funds of about $114,000.\n\nResources include liquid assets of $620,000, an existing personal life policy of $2 million, group coverage of $100,000, and a CPP death benefit of $2,500. The $600,000 in RRSP/RRIF savings is not counted, so those funds can pass to Luc tax-deferred. Group coverage ends if Sophie leaves her job, so without it the gap would be about $265,000. Luc's own $60,000 after-tax income is not counted, but this should be reviewed if his income is unusually high, irregular, or about to change.",
+    "Sophie's needs analysis shows total needs of $2,887,322 and total resources of $2,722,500, leaving a net gap of $164,822, or about $175,000 when rounded. The largest need is the $1,200,000 mortgage payoff, which clears the home loan so the family isn't left carrying that debt. Income replacement of $1,416,520 is meant to replace 60% of Sophie's $144,000 after-tax yearly income for 12 years, reduced by CPP survivor and children's benefits. The other needs cover final expenses of $40,000, the $45,000 line of credit, an emergency fund of $72,000 for six months of family income, and education funds of $113,802.\n\nResources include liquid assets of $620,000, existing personal life insurance of $2,000,000, group coverage of $100,000, and a CPP death benefit of $2,500. The $600,000 in RRSP/RRIF savings is not counted, so those funds can pass to Luc tax-deferred. Group coverage ends if Sophie leaves her job. Without it, the net gap would be $264,822. Luc's own $60,000 after-tax income is also not counted, but this should be reviewed if his income is unusually high, irregular, or about to change."
+   ]
+  },
+  {
+   "example": "e10_wei_stay_home_spouse",
+   "attempts": 2,
+   "passed": true,
+   "unmatched": [],
+   "seconds": 11.9,
+   "draft": "This summary reviews Wei's life insurance needs analysis before it goes to the client. The analysis estimates that Wei's family would need about $1.66 million after a death. The largest share is income replacement, $954,141. This is meant to replace 80% of Wei's after-tax income of $81,600 a year for 16 years, rising with inflation and reduced by CPP survivor and children's benefits. The mortgage payoff of $560,000 would clear the full home loan. Education funds of $81,326 would give each child $45,000 in today's dollars for school. The emergency fund of $40,800 covers six months of family income for unexpected costs. Final expenses of $20,000 cover the funeral, legal work and estate costs.\n\nResources total $835,500: liquid assets of $133,000, personal life insurance of $500,000, group life insurance of $200,000 and a $2,500 CPP death benefit. The $160,000 in registered savings is not counted, because it is generally best rolled over to a spouse to keep its tax-deferred status.\n\nAfter these resources, the net need is about $825,000, with no surplus.\n\nThe $200,000 in group coverage comes from Wei's employer and ends if Wei leaves that job. Without it, the net need would be about $1.02 million.",
+   "replies": [
+    "This summary reviews Wei's life insurance needs analysis before it goes to the client. The analysis estimates that Wei's family would need about $1.66 million after a death. The largest share is income replacement, about $954,000. This would replace 80% of Wei's after-tax income of $81,600 a year for 16 years, rising with inflation and reduced by CPP survivor and children's benefits. The mortgage payoff of $560,000 would clear the full home loan. Education funds of about $81,000 would give each child $45,000 in today's dollars for school. The emergency fund of $40,800 covers six months of family income for unexpected costs. Final expenses of $20,000 pay for the funeral, legal work and estate costs.\n\nResources total $835,500. These are liquid assets of $133,000, personal life insurance of $500,000, group life insurance of $200,000 and a $2,500 CPP death benefit. The $160,000 in registered savings is not counted, because it is generally best rolled over to a spouse to keep its tax-deferred status.\n\nAfter these resources, the net need is about $825,000, with no surplus.\n\nThe $200,000 in group coverage comes from Wei's employer and ends if Wei leaves that job. Without it, the net need would be about $1.02 million.",
+    "This summary reviews Wei's life insurance needs analysis before it goes to the client. The analysis estimates that Wei's family would need about $1.66 million after a death. The largest share is income replacement, $954,141. This is meant to replace 80% of Wei's after-tax income of $81,600 a year for 16 years, rising with inflation and reduced by CPP survivor and children's benefits. The mortgage payoff of $560,000 would clear the full home loan. Education funds of $81,326 would give each child $45,000 in today's dollars for school. The emergency fund of $40,800 covers six months of family income for unexpected costs. Final expenses of $20,000 cover the funeral, legal work and estate costs.\n\nResources total $835,500: liquid assets of $133,000, personal life insurance of $500,000, group life insurance of $200,000 and a $2,500 CPP death benefit. The $160,000 in registered savings is not counted, because it is generally best rolled over to a spouse to keep its tax-deferred status.\n\nAfter these resources, the net need is about $825,000, with no surplus.\n\nThe $200,000 in group coverage comes from Wei's employer and ends if Wei leaves that job. Without it, the net need would be about $1.02 million."
+   ]
+  },
+  {
+   "example": "e11_nadia_correction",
+   "attempts": 2,
+   "passed": false,
+   "unmatched": [
+    "$427,000",
+    "$183,000"
+   ],
+   "seconds": 12.0,
+   "draft": "Nadia, this summary shows how much money your family might need if you died, and how much is already available to cover it.\n\nThe needs add up to $427,331. That includes $20,000 for final expenses such as the funeral, legal work and estate costs, and $215,000 to pay off the full mortgage balance. It also includes $9,500 for an emergency fund, equal to three months of the target family income, and $182,831 to replace income. The income amount replaces half of your after-tax income of $38,000 a year for five years, adjusted for inflation.\n\nYour resources total $323,500. These are $95,000 in cash, savings and investments, $150,000 in personally owned life insurance, $76,000 in employer group life insurance, and a one-time CPP death benefit of $2,500. Your registered savings of $220,000 are not counted, so they can stay tax-deferred and pass to a spouse.\n\nThe remaining shortfall is $103,831, which is rounded up to $125,000. Your group coverage ends if you leave your job. Without it, the shortfall would be $179,831.\n\nSam's income of $70,000 a year is also not counted. This may need review if that income changes.\n\n---\n\nNote for the advisor: $427,000 and $183,000 were rounded versions of the data's $427,331 and $182,831, so they were not new figures. I used the exact amounts anyway to avoid any question about them.",
+   "replies": [
+    "Nadia, this summary shows how much money your family might need if you died, and how much is already available to cover it.\n\nThe needs add up to about $427,000. That includes $20,000 for final expenses such as the funeral, legal work and estate costs, and about $215,000 to pay off the full mortgage. It also includes $9,500 for an emergency fund, equal to three months of the target family income, and about $183,000 to replace income. The income amount replaces half of your after-tax income of $38,000 a year for five years, adjusted for inflation.\n\nYour resources total about $323,500. These are $95,000 in cash, savings and investments, $150,000 in personally owned life insurance, $76,000 in employer group life insurance, and a one-time CPP death benefit of $2,500. Your registered savings of $220,000 are not counted, so they can stay tax-deferred and pass to a spouse.\n\nThe remaining shortfall is about $103,831, shown rounded up to $125,000. Your group coverage ends if you leave your job. Without it, the shortfall would be about $179,831.\n\nSam's income of $70,000 a year is also not counted. This may need review if that income changes.",
+    "Nadia, this summary shows how much money your family might need if you died, and how much is already available to cover it.\n\nThe needs add up to $427,331. That includes $20,000 for final expenses such as the funeral, legal work and estate costs, and $215,000 to pay off the full mortgage balance. It also includes $9,500 for an emergency fund, equal to three months of the target family income, and $182,831 to replace income. The income amount replaces half of your after-tax income of $38,000 a year for five years, adjusted for inflation.\n\nYour resources total $323,500. These are $95,000 in cash, savings and investments, $150,000 in personally owned life insurance, $76,000 in employer group life insurance, and a one-time CPP death benefit of $2,500. Your registered savings of $220,000 are not counted, so they can stay tax-deferred and pass to a spouse.\n\nThe remaining shortfall is $103,831, which is rounded up to $125,000. Your group coverage ends if you leave your job. Without it, the shortfall would be $179,831.\n\nSam's income of $70,000 a year is also not counted. This may need review if that income changes.\n\n---\n\nNote for the advisor: $427,000 and $183,000 were rounded versions of the data's $427,331 and $182,831, so they were not new figures. I used the exact amounts anyway to avoid any question about them."
+   ]
+  }
+ ]
+}

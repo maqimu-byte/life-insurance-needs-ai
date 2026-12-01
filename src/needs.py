@@ -57,6 +57,7 @@ class NeedsResult:
     surplus: float
     assumptions: Assumptions
     notes: list[str] = field(default_factory=list)
+    insured_income: float = 0.0
 
     def item(self, name: str) -> LineItem:
         return next(i for i in self.items if i.name == name)
@@ -69,12 +70,16 @@ class NeedsResult:
                       for i in self.items if i.category == "need"],
             "resources": [{"name": i.name, "amount": round(i.amount), "how": i.how}
                           for i in self.items if i.category == "resource"],
+            "insured_after_tax_income": round(self.insured_income),
+            "income_replacement_ratio_pct": round(self.annual_target_income / self.insured_income * 100)
+            if self.insured_income else 0,
             "income_years": self.income_years,
             "annual_target_income": round(self.annual_target_income),
             "total_needs": round(self.total_needs),
             "total_resources": round(self.total_resources),
             "net_need": round(self.net_need),
             "net_need_rounded": round(self.net_need_rounded),
+            "rounded_up_to_nearest": self.assumptions.rounding,
             "net_need_without_group_coverage": round(self.net_need_without_group),
             "surplus": round(self.surplus),
             "assumptions": {
@@ -169,7 +174,8 @@ def calculate_needs(ff: FactFind, a: Assumptions | None = None) -> NeedsResult:
         less = f", less {' and '.join(offsets)}" if offsets else ""
         items.append(LineItem(
             "need", "Income replacement", sum(r.present_value for r in schedule),
-            f"{goals.income_replacement_ratio:.0%} of after-tax income (${target0:,.0f} a year) for "
+            f"{goals.income_replacement_ratio:.0%} of {ff.insured.name}'s after-tax income of "
+            f"${ff.insured.annual_after_tax_income:,.0f}, which is a target of ${target0:,.0f} a year, for "
             f"{years} years, rising with {a.inflation:.0%} inflation{less}, valued today at a "
             f"{a.investment_return:.0%} return."))
 
@@ -217,4 +223,5 @@ def calculate_needs(ff: FactFind, a: Assumptions | None = None) -> NeedsResult:
 
     surplus = max(0.0, total_resources - total_needs)
     return NeedsResult(ff.insured.name, items, schedule, years, target0, total_needs,
-                       total_resources, net, rounded, net_wo_group, surplus, a, notes)
+                       total_resources, net, rounded, net_wo_group, surplus, a, notes,
+                       ff.insured.annual_after_tax_income)
