@@ -31,7 +31,9 @@ st.caption("A capital needs analysis engine built by a licensed advisor (CLU®).
 examples = list_examples(ROOT)
 with st.sidebar:
     st.header("Start from")
-    choice = st.selectbox("Synthetic client", list(examples), index=0)
+    names = list(examples)
+    default = next((i for i, n in enumerate(names) if n.startswith("Daniel")), 0)   # a typical young family
+    choice = st.selectbox("Synthetic client", names, index=default)
     base = FactFind.model_validate_json(examples[choice].read_text())
 
     st.header("Assumptions")
