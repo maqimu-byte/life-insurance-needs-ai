@@ -2,6 +2,8 @@
 
 **Status: complete.** Calculation engine, number checker, LLM layer evaluated on real models, and a Streamlit web app.
 
+**▶ Try it live: [laura-needs-analysis.streamlit.app](https://laura-needs-analysis.streamlit.app/)**: pick a synthetic client, change any input or assumption, and see the coverage need, the breakdown and a plain-language summary. (The hosted app runs the calculation engine only; the LLM features need an API key and run locally.)
+
 ## The problem
 
 Before recommending life insurance, an advisor completes a **fact-find** (income, debts, dependants, assets, existing coverage) and a **needs analysis** that estimates how much coverage the family would need. The advisor then explains the recommendation to the client in plain language (a "reasons why" letter). This is careful, repetitive work, and errors or unclear explanations hurt clients.
@@ -77,7 +79,7 @@ CPP figures are the 2026 amounts from Canada.ca (death benefit $2,500 basic; chi
 - [x] Evaluation harness: stated-fact accuracy, invented values, whether the extracted fact-find gives the same coverage amount, and how often drafts pass the number check
 - [x] Run and report the evaluation with real LLMs (two runs; findings and fixes above)
 - [x] Streamlit web app: edit any client, change assumptions, see the result, sensitivity table and summary
-- [ ] Deploy the app online
+- [x] Deploy the app online: [laura-needs-analysis.streamlit.app](https://laura-needs-analysis.streamlit.app/)
 - [x] Write-up: accuracy, failure cases, the limits of automating advice
 
 ## Project structure
